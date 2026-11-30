@@ -1,17 +1,16 @@
-import { Building2, CheckCircle2, ChevronDown, ChevronRight, Eye, FileText, Loader2, Mail, PenTool, Plus, Receipt, Sparkles, TrendingUp } from "lucide-react";
+import { ArrowLeft, Building2, CheckCircle2, Eye, FileText, Loader2, Mail, PenTool, Receipt, Sparkles, TrendingUp } from "lucide-react";
 import { Button } from "../../components/ui/button";
 import { Input } from "../../components/ui/input";
 import { Label } from "../../components/ui/label";
 import { Badge } from "../../components/ui/badge";
 import { Textarea } from "../../components/ui/textarea";
-import { Card, CardContent } from "../../components/ui/card";
 import { Tabs, TabsList, TabsTrigger } from "../../components/ui/tabs";
 import HelpIcon from "../../components/ui/HelpIcon";
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "../../components/ui/dropdown-menu";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "../../components/ui/dialog";
 import { SendQuoteModal } from "./modals/SendQuoteModal";
 import type { ARTab } from "./accountReceivable/types";
 import { useAccountReceivable } from "./accountReceivable/hooks/useAccountReceivable";
+import { ARPipelineStepper } from "./accountReceivable/sections/ARPipelineStepper";
 import { Tab1Overview } from "./accountReceivable/sections/Tab1Overview";
 import { Tab2Quotes } from "./accountReceivable/sections/Tab2Quotes";
 import { TabARCompanies } from "./accountReceivable/sections/TabARCompanies";
@@ -22,10 +21,12 @@ import { UnmatchedPaymentsDrawer } from "./accountReceivable/sections/UnmatchedP
 
 export default function AccountReceivablePage() {
   const s = useAccountReceivable();
-  const { sendInvoiceEmailMutation, emailRecipient, setIsInvoiceEmailModalOpen, setEmailCustomMessage, emailCustomMessage, setEmailSubject, emailSubject, setEmailRecipient, selectedInvoiceForEmail, isInvoiceEmailModalOpen, setBannerSuccess, setQuoteToSend, quoteToSend, navigate, generateRenewalQuoteMutation, completedRecords, activeTab, convertInvoiceMutation, toInvoiceQuotes, allHubspotCompaniesTotal, setActiveTab, invoices, pipelineStages, bannerSuccess } = s;
+  const { sendInvoiceEmailMutation, emailRecipient, setIsInvoiceEmailModalOpen, setEmailCustomMessage, emailCustomMessage, setEmailSubject, emailSubject, setEmailRecipient, selectedInvoiceForEmail, isInvoiceEmailModalOpen, setBannerSuccess, setQuoteToSend, quoteToSend, navigate, generateRenewalQuoteMutation, completedRecords, activeTab, convertInvoiceMutation, toInvoiceQuotes, allHubspotCompaniesTotal, setActiveTab, pipelineStages, bannerSuccess } = s;
+  const activeStageIndex = pipelineStages.findIndex((st) => st.tab === activeTab);
+  const activeStage = activeStageIndex >= 0 ? pipelineStages[activeStageIndex] : null;
   return (
     <div className="w-full">
-      <div className="w-full flex flex-col gap-3.5 animate-in fade-in slide-in-from-bottom-4 duration-500 ease-out">
+      <div className="w-full flex flex-col gap-4 animate-in fade-in slide-in-from-bottom-4 duration-500 ease-out">
         {/* Banner Alert */}
         {bannerSuccess && (
           <div className="p-3.5 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-700 dark:text-emerald-300 text-xs font-semibold flex items-center gap-2 animate-in fade-in slide-in-from-top-2">
@@ -34,128 +35,77 @@ export default function AccountReceivablePage() {
           </div>
         )}
 
-        {/* Header & Global Actions */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        {/* Header & Direct Start Actions */}
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
             <div className="flex items-center gap-2">
               <h2 className="text-lg sm:text-xl font-bold tracking-tight text-slate-900 dark:text-zinc-100">
                 Accounts Receivable
               </h2>
-              <HelpIcon text="Track every receivable from quote to cash: proposal quotes, customer signing, invoice dispatch and payment recording." />
+              <HelpIcon text="Track every receivable from quote to cash: create a quote, collect a signature, convert to an invoice, and record payment." />
             </div>
             <p className="text-xs text-slate-500 dark:text-zinc-400">
-              End-to-end management of proposal quotes, customer link signing, invoice dispatch, and payment recording.
+              Start with a proposal quote or create a direct invoice, then track each step through payment collection.
             </p>
           </div>
 
           <div className="flex items-center gap-2 w-full sm:w-auto">
-            {/* Generate Dropdown */}
-            <DropdownMenu>
-              <DropdownMenuTrigger asChild>
-                <Button className="gap-2 font-medium shadow-sm bg-slate-900 text-white hover:bg-slate-800 dark:bg-white dark:text-slate-900 dark:hover:bg-slate-100 cursor-pointer">
-                  <Plus className="w-4 h-4" />
-                  <span>Generate</span>
-                  <ChevronDown className="w-3.5 h-3.5 opacity-70" />
-                </Button>
-              </DropdownMenuTrigger>
-              <DropdownMenuContent align="end" className="w-48 text-xs">
-                <DropdownMenuItem
-                  onClick={() => navigate("/account-receivable/generate-quote")}
-                  className="gap-2 cursor-pointer"
-                >
-                  <FileText className="w-4 h-4 text-amber-600" />
-                  <span>Generate Quote</span>
-                </DropdownMenuItem>
-                <DropdownMenuItem
-                  onClick={() => navigate("/account-receivable/generate")}
-                  className="gap-2 cursor-pointer"
-                >
-                  <Receipt className="w-4 h-4 text-indigo-600" />
-                  <span>Generate Invoice</span>
-                </DropdownMenuItem>
-              </DropdownMenuContent>
-            </DropdownMenu>
+            <Button
+              variant="outline"
+              onClick={() => navigate("/account-receivable/generate-quote")}
+              className="flex-1 sm:flex-none gap-1.5 text-xs font-semibold border-amber-200 bg-amber-50/70 text-amber-800 hover:bg-amber-100/80 dark:border-amber-800/70 dark:bg-amber-950/30 dark:text-amber-300 dark:hover:bg-amber-950/50 cursor-pointer"
+            >
+              <FileText className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400" />
+              <span>New Quote</span>
+            </Button>
+            <Button
+              onClick={() => navigate("/account-receivable/generate")}
+              className="flex-1 sm:flex-none gap-1.5 text-xs font-semibold shadow-sm bg-slate-900 text-white hover:bg-slate-800 dark:bg-white dark:text-slate-900 dark:hover:bg-slate-100 cursor-pointer"
+            >
+              <Receipt className="w-3.5 h-3.5" />
+              <span>New Invoice</span>
+            </Button>
           </div>
         </div>
 
-        {/* Pipeline: Quote -> Signed -> Invoiced -> Awaiting Payment -> Paid (stages double as navigation) */}
-        <div className="grid grid-cols-2 lg:grid-cols-5 gap-2.5 sm:gap-3 animate-in fade-in duration-300">
-          {pipelineStages.map((stage, idx) => {
-            const Icon = stage.icon;
-            const isSelected = activeTab === stage.tab;
-            return (
-              <Card
-                key={stage.tab}
-                role="button"
-                tabIndex={0}
-                onClick={() => setActiveTab(stage.tab)}
-                onKeyDown={(e) => {
-                  if (e.key === "Enter" || e.key === " ") {
-                    e.preventDefault();
-                    setActiveTab(stage.tab);
-                  }
-                }}
-                className={`group border border-l-4 transition-all cursor-pointer rounded-lg hover:-translate-y-0.5 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/50 ${
-                  isSelected ? stage.active : `border-slate-200 dark:border-zinc-800 ${stage.card}`
-                }`}
+        {/* Connected Quote-to-Cash Pipeline Stepper */}
+        <ARPipelineStepper s={s} />
+
+        {/* Workspace View Switcher & Active Step Context */}
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <Tabs value={activeTab} onValueChange={(v) => setActiveTab(v as ARTab)} className="gap-0">
+            <TabsList className="h-auto p-1 gap-1 bg-slate-100 dark:bg-zinc-900">
+              <TabsTrigger value="overview" className="gap-1.5 text-xs px-3 py-1.5 cursor-pointer">
+                <TrendingUp className="w-3.5 h-3.5" />
+                <span>Overview</span>
+              </TabsTrigger>
+              <TabsTrigger value="hubspot_companies" className="gap-1.5 text-xs px-3 py-1.5 cursor-pointer">
+                <Building2 className="w-3.5 h-3.5 text-orange-500" />
+                <span>A/R Companies</span>
+                <Badge variant="secondary" className="text-[10px] px-1.5 py-0 h-4 border-none font-bold">
+                  {allHubspotCompaniesTotal}
+                </Badge>
+              </TabsTrigger>
+            </TabsList>
+          </Tabs>
+
+          {activeStage && (
+            <div className="flex items-center gap-2 text-xs">
+              <span className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg font-semibold ${activeStage.badgeBg}`}>
+                <span>Step {activeStageIndex + 1}: {activeStage.label}</span>
+              </span>
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={() => setActiveTab("overview")}
+                className="h-7 px-2 text-xs text-slate-500 hover:text-slate-900 dark:text-zinc-400 dark:hover:text-zinc-100 gap-1 cursor-pointer"
               >
-                <CardContent className="p-2.5 flex items-center justify-between gap-2">
-                  <div className="min-w-0">
-                    <span className="text-[11px] font-semibold text-slate-600 dark:text-zinc-300 block">
-                      {idx + 1}. {stage.label}
-                    </span>
-                    <div className="text-lg sm:text-xl font-bold text-slate-900 dark:text-zinc-100 leading-tight mt-0.5">
-                      {stage.value}
-                    </div>
-                    <div className="text-[10px] text-slate-500 dark:text-zinc-400 mt-0.5 truncate">{stage.sub}</div>
-                  </div>
-                  <div className="flex flex-col items-end justify-between self-stretch shrink-0">
-                    <div className={`p-1.5 rounded-md ${stage.iconBg}`}>
-                      <Icon className={`h-4 w-4 ${stage.tint}`} />
-                    </div>
-                    <span className={`flex items-center text-[10px] font-semibold ${stage.tint} ${isSelected ? "opacity-100" : "opacity-70 group-hover:opacity-100"}`}>
-                      {isSelected ? "Viewing" : "View"}
-                      <ChevronRight className="h-3 w-3 transition-transform group-hover:translate-x-0.5" />
-                    </span>
-                  </div>
-                </CardContent>
-              </Card>
-            );
-          })}
+                <ArrowLeft className="w-3.5 h-3.5" />
+                <span>Overview</span>
+              </Button>
+            </div>
+          )}
         </div>
-
-        {/* Collection progress across all invoices */}
-        <div className="flex items-center gap-3 text-[11px] text-slate-500 dark:text-zinc-400">
-          <span className="whitespace-nowrap font-medium">
-            Collection progress: {completedRecords.length} of {invoices.length} invoice{invoices.length === 1 ? "" : "s"} paid
-          </span>
-          <div className="flex-1 h-1.5 rounded-full bg-slate-200 dark:bg-zinc-800 overflow-hidden">
-            <div
-              className="h-full rounded-full bg-emerald-500 transition-all"
-              style={{ width: `${invoices.length > 0 ? Math.min(100, Math.round((completedRecords.length / invoices.length) * 100)) : 0}%` }}
-            />
-          </div>
-          <span className="font-mono">
-            {invoices.length > 0 ? Math.min(100, Math.round((completedRecords.length / invoices.length) * 100)) : 0}%
-          </span>
-        </div>
-
-        {/* Non-pipeline views */}
-        <Tabs value={activeTab} onValueChange={(v) => setActiveTab(v as ARTab)} className="gap-0">
-          <TabsList className="h-auto p-1 gap-1 bg-slate-100 dark:bg-zinc-900">
-            <TabsTrigger value="overview" className="gap-1.5 text-xs px-3 py-1.5 cursor-pointer">
-              <TrendingUp className="w-3.5 h-3.5" />
-              <span>Overview</span>
-            </TabsTrigger>
-            <TabsTrigger value="hubspot_companies" className="gap-1.5 text-xs px-3 py-1.5 cursor-pointer">
-              <Building2 className="w-3.5 h-3.5 text-orange-500" />
-              <span>A/R Companies</span>
-              <Badge variant="secondary" className="text-[10px] px-1.5 py-0 h-4 border-none font-bold">
-                {allHubspotCompaniesTotal}
-              </Badge>
-            </TabsTrigger>
-          </TabsList>
-        </Tabs>
 
         {/* TAB 1: OVERVIEW */}
         <Tab1Overview s={s} />

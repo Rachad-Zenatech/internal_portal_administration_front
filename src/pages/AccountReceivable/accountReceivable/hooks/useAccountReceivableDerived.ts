@@ -207,10 +207,12 @@ export function useAccountReceivableDerived(ctx: ReturnType<typeof useAccountRec
   const pipelineStages: {
     tab: ARTab;
     label: string;
+    hint: string;
     value: number;
     sub: string;
     icon: typeof FileText;
     tint: string;
+    badgeBg: string;
     card: string;
     active: string;
     iconBg: string;
@@ -218,59 +220,69 @@ export function useAccountReceivableDerived(ctx: ReturnType<typeof useAccountRec
     {
       tab: "quotes",
       label: "Quotes",
+      hint: "Create & send for signing",
       value: quotes.length,
       sub: `${quotes.filter((q) => q.publication_state === "DRAFT").length} draft · ${
         quotes.filter((q) => q.publication_state === "PUBLISHED" && q.customer_response_state !== "SIGNED").length
-      } with customer`,
+      } sent`,
       icon: FileText,
-      tint: "text-amber-600",
-      card: "border-l-amber-500 bg-amber-50/70 dark:bg-amber-950/20 hover:bg-amber-50 dark:hover:bg-amber-950/30",
-      active: "border-amber-500 ring-2 ring-amber-500/30 bg-amber-100/70 dark:bg-amber-950/40",
-      iconBg: "bg-amber-100 dark:bg-amber-900/40",
+      tint: "text-amber-700 dark:text-amber-300",
+      badgeBg: "bg-amber-200/85 text-amber-900 dark:bg-amber-900/70 dark:text-amber-200",
+      card: "border-amber-200 border-l-4 border-l-amber-500 bg-amber-50/90 hover:bg-amber-100/80 hover:border-amber-300 dark:border-amber-800/70 dark:border-l-amber-400 dark:bg-amber-950/35 dark:hover:bg-amber-950/55",
+      active: "border-amber-500 border-l-4 border-l-amber-600 ring-2 ring-amber-500/35 bg-amber-100/95 shadow-sm dark:border-amber-400 dark:bg-amber-950/65",
+      iconBg: "bg-amber-200/75 dark:bg-amber-900/60",
     },
     {
       tab: "to_invoice",
       label: "To Invoice",
+      hint: "Convert signed quotes",
       value: toInvoiceQuotes.length,
-      sub: "signed, ready to invoice",
+      sub: toInvoiceQuotes.length > 0 ? "ready to convert" : "none pending",
       icon: PenTool,
-      tint: "text-sky-600",
-      card: "border-l-sky-500 bg-sky-50/70 dark:bg-sky-950/20 hover:bg-sky-50 dark:hover:bg-sky-950/30",
-      active: "border-sky-500 ring-2 ring-sky-500/30 bg-sky-100/70 dark:bg-sky-950/40",
-      iconBg: "bg-sky-100 dark:bg-sky-900/40",
+      tint: "text-sky-700 dark:text-sky-300",
+      badgeBg: "bg-sky-200/85 text-sky-900 dark:bg-sky-900/70 dark:text-sky-200",
+      card: "border-sky-200 border-l-4 border-l-sky-500 bg-sky-50/90 hover:bg-sky-100/80 hover:border-sky-300 dark:border-sky-800/70 dark:border-l-sky-400 dark:bg-sky-950/35 dark:hover:bg-sky-950/55",
+      active: "border-sky-500 border-l-4 border-l-sky-600 ring-2 ring-sky-500/35 bg-sky-100/95 shadow-sm dark:border-sky-400 dark:bg-sky-950/65",
+      iconBg: "bg-sky-200/75 dark:bg-sky-900/60",
     },
     {
       tab: "invoices",
       label: "Invoices",
+      hint: "Manage & email invoices",
       value: invoices.length,
       sub: "all issued invoices",
       icon: Receipt,
-      tint: "text-indigo-600",
-      card: "border-l-indigo-500 bg-indigo-50/70 dark:bg-indigo-950/20 hover:bg-indigo-50 dark:hover:bg-indigo-950/30",
-      active: "border-indigo-500 ring-2 ring-indigo-500/30 bg-indigo-100/70 dark:bg-indigo-950/40",
-      iconBg: "bg-indigo-100 dark:bg-indigo-900/40",
+      tint: "text-indigo-700 dark:text-indigo-300",
+      badgeBg: "bg-indigo-200/85 text-indigo-900 dark:bg-indigo-900/70 dark:text-indigo-200",
+      card: "border-indigo-200 border-l-4 border-l-indigo-500 bg-indigo-50/90 hover:bg-indigo-100/80 hover:border-indigo-300 dark:border-indigo-800/70 dark:border-l-indigo-400 dark:bg-indigo-950/35 dark:hover:bg-indigo-950/55",
+      active: "border-indigo-500 border-l-4 border-l-indigo-600 ring-2 ring-indigo-500/35 bg-indigo-100/95 shadow-sm dark:border-indigo-400 dark:bg-indigo-950/65",
+      iconBg: "bg-indigo-200/75 dark:bg-indigo-900/60",
     },
     {
       tab: "awaiting_payment",
       label: "Awaiting Payment",
+      hint: "Match & record payments",
       value: awaitingPaymentInvoices.length,
       sub: `${awaitingPaymentInvoices.filter((i) => (i.status || "").toUpperCase() === "OVERDUE").length} overdue`,
       icon: CreditCard,
-      tint: "text-fuchsia-600",
-      card: "border-l-fuchsia-500 bg-fuchsia-50/70 dark:bg-fuchsia-950/20 hover:bg-fuchsia-50 dark:hover:bg-fuchsia-950/30",
-      active: "border-fuchsia-500 ring-2 ring-fuchsia-500/30 bg-fuchsia-100/70 dark:bg-fuchsia-950/40",
-      iconBg: "bg-fuchsia-100 dark:bg-fuchsia-900/40",
+      tint: "text-fuchsia-700 dark:text-fuchsia-300",
+      badgeBg: "bg-fuchsia-200/85 text-fuchsia-900 dark:bg-fuchsia-900/70 dark:text-fuchsia-200",
+      card: "border-fuchsia-200 border-l-4 border-l-fuchsia-500 bg-fuchsia-50/90 hover:bg-fuchsia-100/80 hover:border-fuchsia-300 dark:border-fuchsia-800/70 dark:border-l-fuchsia-400 dark:bg-fuchsia-950/35 dark:hover:bg-fuchsia-950/55",
+      active: "border-fuchsia-500 border-l-4 border-l-fuchsia-600 ring-2 ring-fuchsia-500/35 bg-fuchsia-100/95 shadow-sm dark:border-fuchsia-400 dark:bg-fuchsia-950/65",
+      iconBg: "bg-fuchsia-200/75 dark:bg-fuchsia-900/60",
     },
     {
       tab: "completed",
       label: "Completed",
+      hint: "Paid & renewal ready",
       value: completedRecords.length,
       sub: "fully paid",
       icon: CheckCircle2,
-      tint: "text-emerald-600",
-      card: "border-l-emerald-500 bg-emerald-50/70 dark:bg-emerald-950/20 hover:bg-emerald-50 dark:hover:bg-emerald-950/30",
-      active: "border-emerald-500 ring-2 ring-emerald-500/30 bg-emerald-100/70 dark:bg-emerald-950/40",
-      iconBg: "bg-emerald-100 dark:bg-emerald-900/40",
+      tint: "text-emerald-700 dark:text-emerald-300",
+      badgeBg: "bg-emerald-200/85 text-emerald-900 dark:bg-emerald-900/70 dark:text-emerald-200",
+      card: "border-emerald-200 border-l-4 border-l-emerald-500 bg-emerald-50/90 hover:bg-emerald-100/80 hover:border-emerald-300 dark:border-emerald-800/70 dark:border-l-emerald-400 dark:bg-emerald-950/35 dark:hover:bg-emerald-950/55",
+      active: "border-emerald-500 border-l-4 border-l-emerald-600 ring-2 ring-emerald-500/35 bg-emerald-100/95 shadow-sm dark:border-emerald-400 dark:bg-emerald-950/65",
+      iconBg: "bg-emerald-200/75 dark:bg-emerald-900/60",
     },
   ];
   return { filteredCustomerInvoiceGroups, filteredQuoteGroups, toInvoiceQuotes, awaitingPaymentInvoices, completedRecords, pipelineStages };

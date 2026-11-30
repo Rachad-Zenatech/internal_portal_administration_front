@@ -30,7 +30,7 @@ Each symbol shows its start line (`L<n>`); read from there to the next symbol's 
     - `handleCollapseAllInvoiceCustomers` (fn) L347
     - `parseDueDateEpoch` (fn) L354
 
-## src/pages/AccountReceivable/accountReceivable/hooks/useAccountReceivableDerived.ts (278 lines) - Filter customer invoice groups by search term and status filter
+## src/pages/AccountReceivable/accountReceivable/hooks/useAccountReceivableDerived.ts (290 lines) - Filter customer invoice groups by search term and status filter
 - `useAccountReceivableDerived` (export function) L8
 
 ## src/pages/AccountReceivable/accountReceivable/hooks/useEmailPaymentMatches.ts (66 lines) - Subscribe to A/R Email SSE stream so incoming emails auto-sync, auto-analyze,

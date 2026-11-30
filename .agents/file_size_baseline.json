@@ -106,7 +106,7 @@
       "reason": "Over the limit when the check was introduced; split it when you next work on it."
     },
     "src/pages/Purchasing/fields/WireGeneralPaymentFields.tsx": {
-      "max_lines": 646,
+      "max_lines": 638,
       "reason": "Over the limit when the check was introduced; split it when you next work on it."
     },
     "src/pages/Purchasing/PurchaseRequests.tsx": {
@@ -160,7 +160,7 @@
   },
   "blocks": {
     "src/App.tsx#App": {
-      "max_lines": 124,
+      "max_lines": 123,
       "kind": "jsx_return"
     },
     "src/components/AppShell/ChatMessageRenderer.tsx#ChatMessageRenderer": {
@@ -259,10 +259,6 @@
       "max_lines": 98,
       "kind": "jsx_return"
     },
-    "src/pages/AccountReceivable/accountReceivable/sections/Tab1Overview.tsx#Tab1Overview": {
-      "max_lines": 171,
-      "kind": "jsx_return"
-    },
     "src/pages/AccountReceivable/accountReceivable/sections/Tab2Quotes.tsx#Tab2Quotes": {
       "max_lines": 302,
       "kind": "jsx_return"
@@ -272,11 +268,11 @@
       "kind": "jsx_return"
     },
     "src/pages/AccountReceivable/accountReceivable/sections/TabARCompanies.tsx#TabARCompanies": {
-      "max_lines": 235,
+      "max_lines": 104,
       "kind": "jsx_return"
     },
     "src/pages/AccountReceivable/AccountReceivablePage.tsx#AccountReceivablePage": {
-      "max_lines": 432,
+      "max_lines": 369,
       "kind": "jsx_return"
     },
     "src/pages/AccountReceivable/components/InvoiceHierarchyItemsTable.tsx#InvoiceHierarchyItemsTable": {
@@ -884,7 +880,7 @@
       "kind": "jsx_return"
     },
     "src/pages/Purchasing/fields/WireGeneralPaymentFields.tsx#WireGeneralPaymentFields": {
-      "max_lines": 440,
+      "max_lines": 433,
       "kind": "jsx_return"
     },
     "src/pages/Purchasing/invoices/sections/FiltersSearchToolbar.tsx#FiltersSearchToolbar": {

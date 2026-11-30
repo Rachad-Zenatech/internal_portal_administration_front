@@ -127,7 +127,7 @@ For function and route definitions with their line numbers, grep `.agents/code-m
 - src/lib/userDepartment.ts (170 lines) - user department (lib)
 - src/lib/utils.ts (7 lines) - utils (lib)
 - src/main.tsx (66 lines) - Automatically reload once if a new deployment removed old hashed chunks
-- src/pages/AccountReceivable/AccountReceivablePage.tsx (449 lines) - account receivable page (pages  account receivable)
+- src/pages/AccountReceivable/AccountReceivablePage.tsx (399 lines) - account receivable page (pages  account receivable)
 - src/pages/AccountReceivable/CustomerQuoteViewPage.tsx (972 lines) - customer quote view page (pages  account receivable)
 - src/pages/AccountReceivable/GenerateInvoicePage.tsx (883 lines) - generate invoice page (pages  account receivable)
 - src/pages/AccountReceivable/GenerateQuotePage.tsx (268 lines) - generate quote page (pages  account receivable)
@@ -137,16 +137,19 @@ For function and route definitions with their line numbers, grep `.agents/code-m
 - src/pages/AccountReceivable/accountReceivable/constants.ts (2 lines) - constants (pages  account receivable account receivable)
 - src/pages/AccountReceivable/accountReceivable/hooks/useAccountReceivable.ts (13 lines) - use account receivable (pages  account receivable account receivable hooks)
 - src/pages/AccountReceivable/accountReceivable/hooks/useAccountReceivableData.ts (420 lines) - use account receivable data (pages  account receivable account receivable hooks)
-- src/pages/AccountReceivable/accountReceivable/hooks/useAccountReceivableDerived.ts (278 lines) - Filter customer invoice groups by search term and status filter
+- src/pages/AccountReceivable/accountReceivable/hooks/useAccountReceivableDerived.ts (290 lines) - Filter customer invoice groups by search term and status filter
 - src/pages/AccountReceivable/accountReceivable/hooks/useEmailPaymentMatches.ts (66 lines) - Subscribe to A/R Email SSE stream so incoming emails auto-sync, auto-analyze,
 - src/pages/AccountReceivable/accountReceivable/sections/ARCompanyCard.tsx (87 lines) - a r company card (pages  account receivable account receivable sections)
 - src/pages/AccountReceivable/accountReceivable/sections/ARCompanyEditDialog.tsx (139 lines) - a r company edit dialog (pages  account receivable account receivable sections)
+- src/pages/AccountReceivable/accountReceivable/sections/AROverviewSummary.tsx (215 lines) - a r overview summary (pages  account receivable account receivable sections)
+- src/pages/AccountReceivable/accountReceivable/sections/ARPipelineStepper.tsx (106 lines) - a r pipeline stepper (pages  account receivable account receivable sections)
+- src/pages/AccountReceivable/accountReceivable/sections/ARQuickStartSection.tsx (124 lines) - a r quick start section (pages  account receivable account receivable sections)
 - src/pages/AccountReceivable/accountReceivable/sections/AwaitingPaymentRow.tsx (45 lines) - awaiting payment row (pages  account receivable account receivable sections)
 - src/pages/AccountReceivable/accountReceivable/sections/EmailPaymentLinkSection.tsx (178 lines) - email payment link section (pages  account receivable account receivable sections)
 - src/pages/AccountReceivable/accountReceivable/sections/InvoiceRowActions.tsx (68 lines) - invoice row actions (pages  account receivable account receivable sections)
 - src/pages/AccountReceivable/accountReceivable/sections/PaymentFoundBadge.tsx (25 lines) - payment found badge (pages  account receivable account receivable sections)
 - src/pages/AccountReceivable/accountReceivable/sections/RecordInvoicePaymentDialog.tsx (113 lines) - record invoice payment dialog (pages  account receivable account receivable sections)
-- src/pages/AccountReceivable/accountReceivable/sections/Tab1Overview.tsx (180 lines) - tab1 overview (pages  account receivable account receivable sections)
+- src/pages/AccountReceivable/accountReceivable/sections/Tab1Overview.tsx (15 lines) - tab1 overview (pages  account receivable account receivable sections)
 - src/pages/AccountReceivable/accountReceivable/sections/Tab2Quotes.tsx (314 lines) - tab2 quotes (pages  account receivable account receivable sections)
 - src/pages/AccountReceivable/accountReceivable/sections/Tab4InvoicesGrouped.tsx (310 lines) - tab4 invoices grouped (pages  account receivable account receivable sections)
 - src/pages/AccountReceivable/accountReceivable/sections/Tab5AwaitingPayment.tsx (70 lines) - tab5 awaiting payment (pages  account receivable account receivable sections)
@@ -477,7 +480,7 @@ For function and route definitions with their line numbers, grep `.agents/code-m
 - src/pages/Purchasing/fields/VendorAutocomplete.tsx (87 lines) - vendor autocomplete (pages  purchasing fields)
 - src/pages/Purchasing/fields/WireBankingFields.tsx (104 lines) - wire banking fields (pages  purchasing fields)
 - src/pages/Purchasing/fields/WireDateTermsAndContact.tsx (164 lines) - Invoice Date, Due Date, and Terms row with automatic due-date calculation from vendor terms.
-- src/pages/Purchasing/fields/WireGeneralPaymentFields.tsx (647 lines) - wire general payment fields (pages  purchasing fields)
+- src/pages/Purchasing/fields/WireGeneralPaymentFields.tsx (639 lines) - wire general payment fields (pages  purchasing fields)
 - src/pages/Purchasing/fields/locationRegionConstants.ts (83 lines) - Separation of Region (Geographic Divisions / States / Cities / Countries) and Location (Legal Entities / Operating Locations / Branches).
 - src/pages/Purchasing/fields/wireBankingFields/constants.ts (28 lines) - constants (pages  purchasing fields wire banking fields)
 - src/pages/Purchasing/fields/wireBankingFields/hooks/useWireBankingFields.ts (11 lines) - use wire banking fields (pages  purchasing fields wire banking fields hooks)

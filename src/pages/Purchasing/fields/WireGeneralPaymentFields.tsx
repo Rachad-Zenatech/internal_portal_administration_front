@@ -82,7 +82,7 @@ export function WireGeneralPaymentFields({
 }: WireGeneralPaymentFieldsProps) {
   const { data: knownVendors = [] } = useKnownVendors();
   const [apUsers, setApUsers] = useState<
-    Array<{ id: string; full_name: string; email: string; department?: string; is_super_admin?: boolean }>
+    Array<{ id: string; full_name: string; email: string; department?: string }>
   >([]);
   const [enteredByQuery, setEnteredByQuery] = useState(form.entered_by || "");
   const [showUserDropdown, setShowUserDropdown] = useState(false);
@@ -111,8 +111,7 @@ export function WireGeneralPaymentFields({
       (u) =>
         u.full_name?.toLowerCase().includes(q) ||
         u.email?.toLowerCase().includes(q) ||
-        u.department?.toLowerCase().includes(q) ||
-        (u.is_super_admin && "super admin".includes(q))
+        u.department?.toLowerCase().includes(q)
     );
   }, [apUsers, enteredByQuery]);
 
@@ -246,7 +245,7 @@ export function WireGeneralPaymentFields({
                 }}
                 onFocus={() => setShowUserDropdown(true)}
                 onBlur={() => setShowUserDropdown(false)}
-                placeholder="Search AP or Super Admin user..."
+                placeholder="Search AP user..."
                 className={`h-9 text-xs pl-8 bg-slate-50/50 dark:bg-zinc-800/50 ${
                   validationErrors.entered_by ? "border-red-500 focus-visible:ring-red-500" : ""
                 }`}
@@ -284,16 +283,9 @@ export function WireGeneralPaymentFields({
                       <div className="font-semibold text-slate-800 dark:text-zinc-200">{u.full_name}</div>
                       <div className="text-[11px] text-muted-foreground">{u.email}</div>
                     </div>
-                    <div className="flex items-center gap-1 shrink-0">
-                      {u.is_super_admin && (
-                        <Badge variant="outline" className="text-[10px] border-indigo-200 bg-indigo-50 text-indigo-700 dark:border-indigo-800 dark:bg-indigo-950/50 dark:text-indigo-300">
-                          Super Admin
-                        </Badge>
-                      )}
-                      {u.department && u.department !== "Super Admin" && (
-                        <Badge variant="secondary" className="text-[10px]">{u.department}</Badge>
-                      )}
-                    </div>
+                    {u.department && (
+                      <Badge variant="secondary" className="text-[10px]">{u.department}</Badge>
+                    )}
                   </button>
                 ))}
               </div>
