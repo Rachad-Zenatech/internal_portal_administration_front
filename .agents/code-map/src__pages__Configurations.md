@@ -60,20 +60,19 @@ Each symbol shows its start line (`L<n>`); read from there to the next symbol's 
 ## src/pages/Configurations/OAuthConfiguration.tsx (242 lines) - o auth configuration (pages  configurations)
 - `OAuthConfiguration` (export function) L10
 
-## src/pages/Configurations/PayableContacts.tsx (741 lines) - payable contacts (pages  configurations)
-- `BankingDetailsCell` (function) L69
-    - `copyVal` (fn) L86
-- `compactLines` (const) L341
-- `ContactSection` (function) L349
-    - `batchDeleteMutation` (fn) L369
-    - `selectedIds` (fn) L372
-    - `table` (fn) L502
-    - `handleBatchDelete` (fn) L514
-- `PayableContacts` (export function) L624
-    - `arQuery` (fn) L626
-    - `apQuery` (fn) L627
-    - `syncMutation` (fn) L628
-    - `handleSync` (fn) L634
+## src/pages/Configurations/PayableContacts.tsx (730 lines) - payable contacts (pages  configurations)
+- `BankingDetailsCell` (function) L74
+    - `copyVal` (fn) L91
+- `compactLines` (const) L346
+- `ContactSection` (function) L354
+    - `batchDeleteMutation` (fn) L374
+    - `selectedIds` (fn) L377
+    - `table` (fn) L508
+    - `handleBatchDelete` (fn) L520
+- `PayableContacts` (export function) L630
+    - `arQuery` (fn) L633
+    - `apQuery` (fn) L634
+    - `filteredApContacts` (fn) L638
 
 ## src/pages/Configurations/ProductsServices.tsx (396 lines) - products services (pages  configurations)
 - `ProductsServices` (export function) L13

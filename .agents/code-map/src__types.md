@@ -49,15 +49,16 @@ Each symbol shows its start line (`L<n>`); read from there to the next symbol's 
 - `BankFeedRuleCreate` (export interface) L26
 - `BankFeedRuleUpdate` (export interface) L33
 
-## src/types/businessContact.ts (111 lines) - business contact (types)
+## src/types/businessContact.ts (134 lines) - business contact (types)
 - `BankingDetails` (export interface) L1
 - `BusinessContactReference` (export interface) L27
-- `BusinessContactCreateRequest` (export interface) L49
-- `BusinessContactUpdateRequest` (export interface) L67
-- `BusinessContactDeleteResult` (export interface) L84
-- `BusinessContactBatchDeleteResult` (export interface) L89
-- `BusinessContactReferenceList` (export interface) L94
-- `BusinessContactSyncResult` (export interface) L105
+- `BusinessContactCreateRequest` (export interface) L60
+- `BusinessContactUpdateRequest` (export interface) L78
+- `BusinessContactDeleteResult` (export interface) L95
+- `BusinessContactBatchDeleteResult` (export interface) L100
+- `BusinessContactReferenceList` (export interface) L105
+- `BusinessContactSyncResult` (export interface) L116
+- `QuickBooksVendorSyncResult` (export interface) L123
 
 ## src/types/chartOfAccount.ts (25 lines) - chart of account (types)
 - `ChartOfAccount` (export interface) L1
@@ -99,72 +100,74 @@ Each symbol shows its start line (`L<n>`); read from there to the next symbol's 
 - `GLSuggestion` (export type) L16 - One AI chart-of-accounts candidate for a request.
 - `GLSuggestions` (export type) L26 - AI chart-of-accounts suggestions, worked out once on the server and saved on the request.
 
-## src/types/purchasing.ts (816 lines) - purchasing (types)
-- `TaskHistoryItem` (export interface) L5
-- `RequestType` (export type) L17
-- `Priority` (export type) L19
-- `RequestStatus` (export const) L21
-- `RequestStatus` (export type) L37
-- `ApprovalStatus` (export type) L39
-- `ApprovalDecision` (export type) L41
-- `PaymentStatus` (export type) L43
-- `PaymentMethod` (export type) L45
-- `PAYMENT_METHOD_LABEL` (export const) L47
-- `Currency` (export type) L54
-- `ExchangeRateResult` (export interface) L60
-- `NotificationStatus` (export type) L68
-- `WorkflowAction` (export type) L70
-- `FrequencyType` (export type) L88
-- `CustomScheduleDate` (export interface) L98
-- `RecurringSchedule` (export interface) L108
-- `PurchaseRequest` (export type) L123
-- `PurchaseOrder` (export type) L177
-- `InvoiceItemDetail` (export type) L205
-- `Invoice` (export type) L219
-- `Approval` (export type) L246
-- `PurchasingNotification` (export type) L255
-- `AttachmentInfo` (export type) L272
-- `RequestMessageItem` (export type) L284
-- `SecureInfoRequestSummary` (export type) L305 - Status of a secure account-details request.
-- `SecureCodeReveal` (export type) L335
-- `SecureInfoRequestCreate` (export type) L340
-- `SecureInfoReveal` (export type) L348
-- `RequestMessageCreate` (export type) L355
-- `RequestDetail` (export type) L362
-- `PurchasingSummary` (export type) L377
-- `RequestCreateInput` (export type) L411
-- `PurchaseOrderInput` (export type) L440
-- `InvoiceItemInput` (export type) L460
-- `InvoiceInput` (export type) L471
-- `ApprovalInput` (export type) L493
-- `TrackingInput` (export type) L499
-- `HoldInput` (export type) L504
-- `ConfirmGoodsInput` (export type) L508
-- `WireTransferInput` (export type) L514
-- `WirePaymentSeries` (export type) L559 - Rent / Note wire payments: where this payment sits in its series, e.g.
-- `WireTransfer` (export type) L566
-- `WireSeriesPayment` (export type) L575 - One payment of a Rent/Note wire series (each payment is its own request).
-- `WireSeriesPayments` (export type) L592
-- `PreviousWirePayment` (export type) L607 - Latest payment of a Rent/Note series, used to pre-fill the next payment.
-- `TransitionInput` (export type) L623
-- `ItemMode` (export type) L640
-- `PurchaseRequestItem` (export interface) L642
-- `QuoteItem` (export interface) L661
-- `QuoteVendor` (export interface) L676
-- `QuoteCustomer` (export interface) L683
-- `QuoteTotals` (export interface) L688
-- `QuoteCurrencyConversion` (export interface) L696
-- `QuoteExtractionResult` (export interface) L715
-- `QuoteValidationResult` (export interface) L730
-- `QuoteExtractionResponse` (export interface) L738
-- `BatchApprovalInput` (export interface) L748
-- `BatchRejectInput` (export interface) L753
-- `BatchNotificationSettings` (export interface) L758
-- `RecurringNotificationSettings` (export type) L768
-- `OnHoldReminderSettings` (export type) L782
-- `ProjectGroupItem` (export interface) L793
-- `ProjectGroupCreateInput` (export interface) L806
-- `ProjectGroupUpdateInput` (export interface) L811
+## src/types/purchasing.ts (716 lines) - purchasing (types)
+- `TaskHistoryItem` (export interface) L14
+- `RequestType` (export type) L26
+- `Priority` (export type) L28
+- `RequestStatus` (export const) L30
+- `RequestStatus` (export type) L46
+- `ApprovalStatus` (export type) L48
+- `ApprovalDecision` (export type) L50
+- `PaymentStatus` (export type) L52
+- `PaymentMethod` (export type) L54
+- `PAYMENT_METHOD_LABEL` (export const) L56
+- `Currency` (export type) L63
+- `ExchangeRateResult` (export interface) L69
+- `NotificationStatus` (export type) L77
+- `WorkflowAction` (export type) L79
+- `FrequencyType` (export type) L97
+- `CustomScheduleDate` (export interface) L107
+- `RecurringSchedule` (export interface) L117
+- `PurchaseRequest` (export type) L132
+- `PurchaseOrder` (export type) L186
+- `InvoiceItemDetail` (export type) L214
+- `Invoice` (export type) L228
+- `Approval` (export type) L255
+- `PurchasingNotification` (export type) L264
+- `AttachmentInfo` (export type) L281
+- `RequestMessageItem` (export type) L293
+- `SecureInfoRequestSummary` (export type) L314 - Status of a secure account-details request.
+- `SecureCodeReveal` (export type) L344
+- `SecureInfoRequestCreate` (export type) L349
+- `SecureInfoReveal` (export type) L357
+- `RequestMessageCreate` (export type) L364
+- `RequestDetail` (export type) L371
+- `PurchasingSummary` (export type) L386
+- `RequestCreateInput` (export type) L420
+- `PurchaseOrderInput` (export type) L449
+- `InvoiceItemInput` (export type) L469
+- `InvoiceInput` (export type) L480
+- `ApprovalInput` (export type) L502
+- `TrackingInput` (export type) L508
+- `HoldInput` (export type) L513
+- `ConfirmGoodsInput` (export type) L517
+- `TransitionInput` (export type) L523
+- `ItemMode` (export type) L540
+- `PurchaseRequestItem` (export interface) L542
+- `QuoteItem` (export interface) L561
+- `QuoteVendor` (export interface) L576
+- `QuoteCustomer` (export interface) L583
+- `QuoteTotals` (export interface) L588
+- `QuoteCurrencyConversion` (export interface) L596
+- `QuoteExtractionResult` (export interface) L615
+- `QuoteValidationResult` (export interface) L630
+- `QuoteExtractionResponse` (export interface) L638
+- `BatchApprovalInput` (export interface) L648
+- `BatchRejectInput` (export interface) L653
+- `BatchNotificationSettings` (export interface) L658
+- `RecurringNotificationSettings` (export type) L668
+- `OnHoldReminderSettings` (export type) L682
+- `ProjectGroupItem` (export interface) L693
+- `ProjectGroupCreateInput` (export interface) L706
+- `ProjectGroupUpdateInput` (export interface) L711
+
+## src/types/purchasingWire.ts (112 lines) - purchasing wire (types)
+- `WireTransferInput` (export type) L1
+- `WirePaymentSeries` (export type) L49 - Rent / Note wire payments: where this payment sits in its series, e.g.
+- `WireTransfer` (export type) L56
+- `WireSeriesPayment` (export type) L65 - One payment of a Rent/Note wire series (each payment is its own request).
+- `WireSeriesPayments` (export type) L82
+- `PreviousWirePayment` (export type) L97 - Latest payment of a Rent/Note series, used to pre-fill the next payment.
 
 ## src/types/search.ts (8 lines) - search (types)
 - `SearchResult` (export type) L1

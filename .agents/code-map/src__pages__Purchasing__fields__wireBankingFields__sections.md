@@ -7,5 +7,18 @@ Each symbol shows its start line (`L<n>`); read from there to the next symbol's 
 ## src/pages/Purchasing/fields/wireBankingFields/sections/Card1BeneficiaryBank.tsx (301 lines) - card1 beneficiary bank (pages  purchasing fields wire banking fields sections)
 - `Card1BeneficiaryBank` (export function) L8
 
-## src/pages/Purchasing/fields/wireBankingFields/sections/RoutingWire.tsx (540 lines) - routing wire (pages  purchasing fields wire banking fields sections)
+## src/pages/Purchasing/fields/wireBankingFields/sections/ClearingCodeField.tsx (113 lines) - clearing code field (pages  purchasing fields wire banking fields sections)
+- `ClearingCodeFieldProps` (interface) L10
+- `ClearingCodeField` (export function) L19
+
+## src/pages/Purchasing/fields/wireBankingFields/sections/RoutingMethodRadioField.tsx (185 lines) - routing method radio field (pages  purchasing fields wire banking fields sections)
+- `toLocalIso` (const) L7
+- `todayIso` (const) L10
+- `tomorrowIso` (const) L12
+- `RoutingOptionCardProps` (interface) L18
+- `RoutingOptionCard` (function) L31
+- `RoutingRadioState` (interface) L121
+- `RoutingMethodRadioField` (export function) L129 - Radio-selected Routing (Wire) vs Routing (ACH) control with dynamic default Payment Date and digit validation.
+
+## src/pages/Purchasing/fields/wireBankingFields/sections/RoutingWire.tsx (32 lines) - routing wire (pages  purchasing fields wire banking fields sections)
 - `RoutingWire` (export function) L6

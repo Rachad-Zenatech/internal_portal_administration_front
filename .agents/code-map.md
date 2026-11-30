@@ -19,7 +19,7 @@ to find the right file.
 | .agents/code-map/src__components__AppShell__notificationDropdown__sections.md | 3 | 1 KB |
 | .agents/code-map/src__components__ChartOfAccounts.md | 2 | 1 KB |
 | .agents/code-map/src__components__common.md | 8 | 3 KB |
-| .agents/code-map/src__components__Configurations.md | 5 | 2 KB |
+| .agents/code-map/src__components__Configurations.md | 8 | 3 KB |
 | .agents/code-map/src__components__Dashboard.md | 6 | 2 KB |
 | .agents/code-map/src__components__Tasks.md | 4 | 1 KB |
 | .agents/code-map/src__components__Tasks__taskDetailPanel.md | 2 | 1 KB |
@@ -32,7 +32,7 @@ to find the right file.
 | .agents/code-map/src__pages__AccountReceivable.md | 6 | 2 KB |
 | .agents/code-map/src__pages__AccountReceivable__accountReceivable.md | 3 | 1 KB |
 | .agents/code-map/src__pages__AccountReceivable__accountReceivable__hooks.md | 4 | 2 KB |
-| .agents/code-map/src__pages__AccountReceivable__accountReceivable__sections.md | 15 | 4 KB |
+| .agents/code-map/src__pages__AccountReceivable__accountReceivable__sections.md | 18 | 5 KB |
 | .agents/code-map/src__pages__AccountReceivable__components.md | 5 | 2 KB |
 | .agents/code-map/src__pages__AccountReceivable__fields.md | 4 | 2 KB |
 | .agents/code-map/src__pages__AccountReceivable__generateInvoice.md | 1 | 1 KB |
@@ -98,7 +98,7 @@ to find the right file.
 | .agents/code-map/src__pages__Purchasing__components__masterTransactionsTable__hooks.md | 2 | 1 KB |
 | .agents/code-map/src__pages__Purchasing__components__masterTransactionsTable__sections.md | 1 | 1 KB |
 | .agents/code-map/src__pages__Purchasing__dialogs.md | 11 | 3 KB |
-| .agents/code-map/src__pages__Purchasing__dialogs__createWireTransfer.md | 6 | 3 KB |
+| .agents/code-map/src__pages__Purchasing__dialogs__createWireTransfer.md | 7 | 4 KB |
 | .agents/code-map/src__pages__Purchasing__dialogs__editCombinedRequest.md | 1 | 1 KB |
 | .agents/code-map/src__pages__Purchasing__dialogs__editCombinedRequest__hooks.md | 3 | 2 KB |
 | .agents/code-map/src__pages__Purchasing__dialogs__editCombinedRequest__sections.md | 5 | 1 KB |
@@ -115,10 +115,10 @@ to find the right file.
 | .agents/code-map/src__pages__Purchasing__dialogs__wireTransferDialog.md | 3 | 1 KB |
 | .agents/code-map/src__pages__Purchasing__dialogs__wireTransferDialog__hooks.md | 2 | 1 KB |
 | .agents/code-map/src__pages__Purchasing__dialogs__wireTransferDialog__sections.md | 2 | 1 KB |
-| .agents/code-map/src__pages__Purchasing__fields.md | 21 | 7 KB |
-| .agents/code-map/src__pages__Purchasing__fields__wireBankingFields.md | 3 | 1 KB |
+| .agents/code-map/src__pages__Purchasing__fields.md | 23 | 8 KB |
+| .agents/code-map/src__pages__Purchasing__fields__wireBankingFields.md | 4 | 2 KB |
 | .agents/code-map/src__pages__Purchasing__fields__wireBankingFields__hooks.md | 2 | 1 KB |
-| .agents/code-map/src__pages__Purchasing__fields__wireBankingFields__sections.md | 2 | 1 KB |
+| .agents/code-map/src__pages__Purchasing__fields__wireBankingFields__sections.md | 4 | 1 KB |
 | .agents/code-map/src__pages__Purchasing__invoices__hooks.md | 2 | 1 KB |
 | .agents/code-map/src__pages__Purchasing__invoices__sections.md | 14 | 3 KB |
 | .agents/code-map/src__pages__Purchasing__myApprovals.md | 1 | 1 KB |
@@ -157,5 +157,5 @@ to find the right file.
 | .agents/code-map/src__pages__Tasks.md | 1 | 1 KB |
 | .agents/code-map/src__pages__UploadFiles.md | 1 | 1 KB |
 | .agents/code-map/src__services.md | 19 | 11 KB |
-| .agents/code-map/src__types.md | 14 | 7 KB |
+| .agents/code-map/src__types.md | 15 | 8 KB |
 | .agents/code-map/src__utils.md | 4 | 4 KB |

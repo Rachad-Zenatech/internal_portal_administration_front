@@ -92,8 +92,8 @@ Each symbol shows its start line (`L<n>`); read from there to the next symbol's 
 - `WorkflowConfigResponse` (export interface) L62
 - `experimentalWorkflowService` (export const) L71
 
-## src/services/financeService.ts (100 lines) - finance service (services)
-- `financeService` (export const) L12
+## src/services/financeService.ts (118 lines) - finance service (services)
+- `financeService` (export const) L13
 
 ## src/services/helper.ts (103 lines) - Machine-readable code when the backend sends detail as {code, message}, e.g.
 - `ApiError` (export class) L1

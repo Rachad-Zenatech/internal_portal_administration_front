@@ -11,6 +11,8 @@ interface LocationAutocompleteProps {
   disabled?: boolean;
   required?: boolean;
   className?: string;
+  inputClassName?: string;
+  hasError?: boolean;
   placeholder?: string;
   label?: string;
 }
@@ -21,6 +23,8 @@ export default function LocationAutocomplete({
   disabled = false,
   required = false,
   className = "",
+  inputClassName = "",
+  hasError = false,
   placeholder = "Select or enter location...",
   label,
 }: LocationAutocompleteProps) {
@@ -189,6 +193,8 @@ export default function LocationAutocomplete({
     );
   };
 
+  const inputClasses = `w-full pr-14 text-sm font-medium ${inputClassName} ${hasError ? "border-red-500 focus-visible:ring-red-500" : ""}`;
+
   return (
     <div ref={containerRef} className={`relative space-y-1.5 ${className}`}>
       {label && (
@@ -220,7 +226,7 @@ export default function LocationAutocomplete({
           placeholder={placeholder}
           disabled={disabled}
           required={required}
-          className="w-full pr-14 text-sm font-medium"
+          className={inputClasses}
         />
 
         <div className="absolute right-2 top-1/2 -translate-y-1/2 flex items-center gap-1">

@@ -93,3 +93,36 @@ export function useSyncBusinessContacts() {
     },
   });
 }
+
+export function useSyncQuickBooksVendors() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: () => financeService.syncPayableContactsWithQuickBooks(),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: [BUSINESS_CONTACTS_QUERY_KEY] });
+      queryClient.invalidateQueries({ queryKey: ["purchasing_vendors"] });
+    },
+  });
+}
+
+export function useRetryQuickBooksVendorSync() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (id: number) => financeService.retryQuickBooksVendorSync(id),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: [BUSINESS_CONTACTS_QUERY_KEY] });
+      queryClient.invalidateQueries({ queryKey: ["purchasing_vendors"] });
+    },
+  });
+}
+
+export function useVerifyBusinessContact() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: ({ id, status = "VERIFIED" }: { id: number; status?: "VERIFIED" | "PENDING_VERIFICATION" }) =>
+      financeService.verifyPayableContact(id, status),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: [BUSINESS_CONTACTS_QUERY_KEY] });
+    },
+  });
+}

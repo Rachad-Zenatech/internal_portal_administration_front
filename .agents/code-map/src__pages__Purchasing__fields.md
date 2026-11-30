@@ -60,9 +60,21 @@ Each symbol shows its start line (`L<n>`); read from there to the next symbol's 
 - `GLCodeOptionRow` (function) L29
 - `GLCodeAutocomplete` (export function) L102
 
-## src/pages/Purchasing/fields/LocationAutocomplete.tsx (352 lines) - location autocomplete (pages  purchasing fields)
+## src/pages/Purchasing/fields/LocationAutocomplete.tsx (358 lines) - location autocomplete (pages  purchasing fields)
 - `LocationAutocompleteProps` (interface) L8
-- `LocationAutocomplete` (export function) L18
+- `LocationAutocomplete` (export function) L20
+
+## src/pages/Purchasing/fields/OcrLocationMatchPanel.tsx (81 lines) - Dropdown panel shown under the Location field when OCR Bill-To location is not an exact match.
+- `OcrLocationCandidate` (export interface) L4
+- `OcrLocationAssistState` (export interface) L10
+- `OcrLocationMatchPanelProps` (export interface) L15
+- `OcrLocationMatchPanel` (export function) L22 - Dropdown panel shown under the Location field when OCR Bill-To location is not an exact match.
+
+## src/pages/Purchasing/fields/OcrVendorMatchPanel.tsx (155 lines) - ocr vendor match panel (pages  purchasing fields)
+- `OcrVendorCandidate` (export interface) L5
+- `OcrVendorAssistState` (export interface) L18
+- `OcrVendorMatchPanelProps` (export interface) L28
+- `OcrVendorMatchPanel` (export function) L35
 
 ## src/pages/Purchasing/fields/PaymentMethodSelect.tsx (357 lines) - payment method select (pages  purchasing fields)
 - `PaymentMethodSelectProps` (interface) L12
@@ -119,24 +131,27 @@ Each symbol shows its start line (`L<n>`); read from there to the next symbol's 
 ## src/pages/Purchasing/fields/WireBankingFields.tsx (104 lines) - wire banking fields (pages  purchasing fields)
 - `WireBankingFields` (export function) L11
 
-## src/pages/Purchasing/fields/WireDateTermsAndContact.tsx (164 lines) - Invoice Date, Due Date, and Terms row with automatic due-date calculation from vendor terms.
-- `DateTermsRowProps` (interface) L6
-- `WireInvoiceDateTermsRow` (export function) L13 - Invoice Date, Due Date, and Terms row with automatic due-date calculation from vendor terms.
-- `WireVendorContactCard` (export function) L88 - Vendor Contact & Location Details card.
+## src/pages/Purchasing/fields/WireDateTermsAndContact.tsx (258 lines) - Location selector bound to form.pay_from inside Payment & Settlement Details.
+- `WireLocationField` (export function) L9 - Location selector bound to form.pay_from inside Payment & Settlement Details.
+- `DateTermsRowProps` (interface) L49
+- `DateFieldCell` (function) L55
+- `WireInvoiceDateTermsRow` (export function) L86 - Payment Date, Invoice Date, Due Date, and Terms row with automatic due-date calculation from vendor terms.
+- `WireAccountAndMemoRow` (export function) L139 - Account / Bill To / Customer # and Payment Memo row inside Payment & Settlement Details.
+- `WireVendorContactCard` (export function) L182 - Vendor Contact & Location Details card.
 
-## src/pages/Purchasing/fields/WireGeneralPaymentFields.tsx (647 lines) - wire general payment fields (pages  purchasing fields)
-- `COMMON_PAY_FROM` (export const) L34
-- `COMMON_CURRENCIES` (export const) L45
-- `CURRENCY_SYMBOLS` (export const) L47
-- `WireGeneralPaymentFieldsProps` (interface) L60
-- `WireGeneralPaymentFields` (export function) L72
-    - `filteredAPUsers` (fn) L107
-    - `handleInvoiceChange` (fn) L119
-    - `handleCurrencyChange` (fn) L124
-    - `code` (fn) L125
-    - `handleAmountInputChange` (fn) L150
-    - `handleAmountInputFocus` (fn) L178
-    - `handleAmountInputBlur` (fn) L188
+## src/pages/Purchasing/fields/WireGeneralPaymentFields.tsx (612 lines) - wire general payment fields (pages  purchasing fields)
+- `COMMON_PAY_FROM` (export const) L35
+- `COMMON_CURRENCIES` (export const) L46
+- `CURRENCY_SYMBOLS` (export const) L48
+- `WireGeneralPaymentFieldsProps` (interface) L61
+- `WireGeneralPaymentFields` (export function) L75
+    - `filteredAPUsers` (fn) L112
+    - `handleInvoiceChange` (fn) L123
+    - `handleCurrencyChange` (fn) L128
+    - `code` (fn) L129
+    - `handleAmountInputChange` (fn) L154
+    - `handleAmountInputFocus` (fn) L182
+    - `handleAmountInputBlur` (fn) L192
 
 ## src/pages/Purchasing/fields/locationRegionConstants.ts (83 lines) - Separation of Region (Geographic Divisions / States / Cities / Countries) and Location (Legal Entities / Operating Locations / Branches).
 - `DEFAULT_REGIONS` (export const) L7

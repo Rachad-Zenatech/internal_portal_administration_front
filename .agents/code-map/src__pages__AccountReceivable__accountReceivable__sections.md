@@ -12,6 +12,21 @@ Each symbol shows its start line (`L<n>`); read from there to the next symbol's 
 - `Props` (interface) L10
 - `ARCompanyEditDialog` (export function) L28
 
+## src/pages/AccountReceivable/accountReceivable/sections/AROverviewSummary.tsx (215 lines) - a r overview summary (pages  account receivable account receivable sections)
+- `AwaitingPaymentOverviewItem` (function) L9
+- `ReceivablesFinancialCard` (function) L75
+- `AROverviewSummary` (export function) L136
+
+## src/pages/AccountReceivable/accountReceivable/sections/ARPipelineStepper.tsx (106 lines) - a r pipeline stepper (pages  account receivable account receivable sections)
+- `PipelineStage` (type) L4
+- `PipelineStepCard` (function) L6
+- `ARPipelineStepper` (export function) L58
+
+## src/pages/AccountReceivable/accountReceivable/sections/ARQuickStartSection.tsx (124 lines) - a r quick start section (pages  account receivable account receivable sections)
+- `QuickStartOption` (interface) L6
+- `QuickStartCard` (function) L20
+- `ARQuickStartSection` (export function) L53
+
 ## src/pages/AccountReceivable/accountReceivable/sections/AwaitingPaymentRow.tsx (45 lines) - awaiting payment row (pages  account receivable account receivable sections)
 - `AwaitingPaymentRowProps` (interface) L7
 - `AwaitingPaymentRow` (export function) L13
@@ -31,8 +46,8 @@ Each symbol shows its start line (`L<n>`); read from there to the next symbol's 
 ## src/pages/AccountReceivable/accountReceivable/sections/RecordInvoicePaymentDialog.tsx (113 lines) - record invoice payment dialog (pages  account receivable account receivable sections)
 - `RecordInvoicePaymentDialog` (export function) L12
 
-## src/pages/AccountReceivable/accountReceivable/sections/Tab1Overview.tsx (180 lines) - tab1 overview (pages  account receivable account receivable sections)
-- `Tab1Overview` (export function) L6
+## src/pages/AccountReceivable/accountReceivable/sections/Tab1Overview.tsx (15 lines) - tab1 overview (pages  account receivable account receivable sections)
+- `Tab1Overview` (export function) L5
 
 ## src/pages/AccountReceivable/accountReceivable/sections/Tab2Quotes.tsx (314 lines) - tab2 quotes (pages  account receivable account receivable sections)
 - `Tab2Quotes` (export function) L9
