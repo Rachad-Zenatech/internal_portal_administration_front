@@ -21,7 +21,6 @@ import {
   getAPUsers,
   getTreasuryUsers,
   getKnownVendors,
-  getPayFromEntities,
   getVendorLatestPayment,
 } from "@/services/purchasingService";
 import { CurrencyAutocomplete } from "./CurrencyAutocomplete";
@@ -29,7 +28,9 @@ import { CreatableCombobox } from "./CreatableCombobox";
 import type { WireTransferInput } from "@/types/purchasing";
 import { useKnownVendors } from "@/hooks/usePurchasing";
 import { computeDueDateFromTerms } from "../utils/invoiceDateTerms";
-import { WireInvoiceDateTermsRow, WireVendorContactCard } from "./WireDateTermsAndContact";
+import { WireAccountAndMemoRow, WireInvoiceDateTermsRow, WireLocationField, WireVendorContactCard } from "./WireDateTermsAndContact";
+import { OcrVendorMatchPanel, type OcrVendorMatchPanelProps } from "./OcrVendorMatchPanel";
+import type { OcrLocationMatchPanelProps } from "./OcrLocationMatchPanel";
 
 export const COMMON_PAY_FROM = [
   "Weddle",
@@ -67,6 +68,8 @@ interface WireGeneralPaymentFieldsProps {
   onCurrencyChange?: (curr: string) => void;
   onDueDateChange?: (d: string) => void;
   onVendorChange?: (v: string) => void;
+  ocrVendorMatchProps?: OcrVendorMatchPanelProps;
+  ocrLocationMatchProps?: OcrLocationMatchPanelProps;
 }
 
 export function WireGeneralPaymentFields({
@@ -79,6 +82,8 @@ export function WireGeneralPaymentFields({
   onCurrencyChange,
   onDueDateChange,
   onVendorChange,
+  ocrVendorMatchProps,
+  ocrLocationMatchProps,
 }: WireGeneralPaymentFieldsProps) {
   const { data: knownVendors = [] } = useKnownVendors();
   const [apUsers, setApUsers] = useState<
@@ -378,12 +383,12 @@ export function WireGeneralPaymentFields({
               Payment &amp; Settlement Details
             </h4>
             <p className="text-[11px] text-slate-400 dark:text-zinc-500">
-              Vendor payee, paying entity, amount, currency, invoice, and settlement terms
+              Vendor payee, location, amount, currency, invoice, account reference, and settlement terms
             </p>
           </div>
         </div>
 
-        {/* Row 1: Vendor & Pay From (2 Equal Columns) */}
+        {/* Row 1: Vendor & Location (2 Equal Columns) */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
           {/* Vendor Name */}
           <div className="space-y-1.5">
@@ -410,7 +415,7 @@ export function WireGeneralPaymentFields({
                 setForm((prev) => {
                   const bd = (contact.banking_details as Record<string, any>) || {};
                   const nextTerms = contact.payment_terms || prev.pay_date;
-                  const computedDue = computeDueDateFromTerms(prev.payment_date, nextTerms);
+                  const computedDue = computeDueDateFromTerms(prev.invoice_date || prev.payment_date, nextTerms);
                   const updated: WireTransferInput = {
                     ...prev,
                     vendor: contact.display_name || prev.vendor,
@@ -454,7 +459,7 @@ export function WireGeneralPaymentFields({
                             v !== undefined &&
                             v !== null &&
                             String(v).trim() !== "" &&
-                            !["id", "request_id", "created_at", "updated_at", "entry_date", "payment_date", "due_date", "amount", "invoice_number", "comments", "category", "payment_type", "entered_by", "entered_by_user_id"].includes(k)
+                            !["id", "request_id", "created_at", "updated_at", "entry_date", "payment_date", "invoice_date", "due_date", "amount", "invoice_number", "comments", "category", "payment_type", "entered_by", "entered_by_user_id"].includes(k)
                           ) {
                             if (k === "pay_date" && prev.pay_date && prev.pay_date !== "Same Day") {
                               return;
@@ -462,8 +467,8 @@ export function WireGeneralPaymentFields({
                             (merged as any)[k] = v;
                           }
                         });
-                        if (!merged.due_date && merged.payment_date && merged.pay_date) {
-                          const computedDue = computeDueDateFromTerms(merged.payment_date, merged.pay_date);
+                        if (!merged.due_date && (merged.invoice_date || merged.payment_date) && merged.pay_date) {
+                          const computedDue = computeDueDateFromTerms(merged.invoice_date || merged.payment_date, merged.pay_date);
                           if (computedDue) merged.due_date = computedDue;
                         }
                         return merged;
@@ -481,38 +486,19 @@ export function WireGeneralPaymentFields({
               disabled={isSubmitting}
               icon={<Building className="h-3.5 w-3.5" />}
             />
+            {ocrVendorMatchProps && <OcrVendorMatchPanel {...ocrVendorMatchProps} />}
           </div>
 
-          {/* Pay From Entity */}
-          <div className="space-y-1.5">
-            <div className="h-5 flex items-center justify-between">
-              <label className="text-xs font-semibold text-slate-700 dark:text-zinc-300 flex items-center gap-1.5">
-                <Building className="h-3.5 w-3.5 text-slate-400" />
-                <span>Pay From (Entity / Subsidiary) <span className="text-red-500">*</span></span>
-              </label>
-              {validationErrors.pay_from && (
-                <span className="text-[10px] text-red-500 font-medium flex items-center gap-0.5">
-                  <AlertCircle className="w-3 h-3" /> Required
-                </span>
-              )}
-            </div>
-            <CreatableCombobox
-              required
-              value={form.pay_from || ""}
-              onChange={(val) => {
-                setForm((prev) => ({ ...prev, pay_from: val }));
-                onClearValidationError?.("pay_from");
-              }}
-              options={COMMON_PAY_FROM}
-              fetchOptions={getPayFromEntities}
-              placeholder="Select or enter paying entity (e.g. Weddle, Zenatech)"
-              addLabelPrefix="Add new entity"
-              entityTypeLabel="Entity"
-              hasError={!!validationErrors.pay_from}
-              disabled={isSubmitting}
-              icon={<Building className="h-3.5 w-3.5" />}
-            />
-          </div>
+          <WireLocationField
+            value={form.pay_from || ""}
+            hasError={!!validationErrors.pay_from}
+            disabled={isSubmitting}
+            ocrLocationMatchProps={ocrLocationMatchProps}
+            onChange={(val) => {
+              setForm((prev) => ({ ...prev, pay_from: val }));
+              onClearValidationError?.("pay_from");
+            }}
+          />
         </div>
 
         {/* Row 2: Amount, Currency, Conversion, Invoice # */}
@@ -599,7 +585,7 @@ export function WireGeneralPaymentFields({
             <div className="h-5 flex items-center justify-between">
               <label className="text-xs font-semibold text-slate-700 dark:text-zinc-300 flex items-center gap-1.5">
                 <FileText className="h-3.5 w-3.5 text-slate-400" />
-                <span>Invoice (no special charactors)</span>
+                <span>Invoice Number</span>
               </label>
             </div>
             <Input
@@ -611,24 +597,11 @@ export function WireGeneralPaymentFields({
           </div>
         </div>
 
-        {/* Row 3: Invoice Date, Due Date & Terms (3 Equal Columns) */}
+        {/* Row 3: Payment Date, Invoice Date, Due Date & Terms */}
         <WireInvoiceDateTermsRow form={form} setForm={setForm} onDueDateChange={onDueDateChange} />
 
-        {/* Row 4: Comments / Memo (Full Width) */}
-        <div className="space-y-1.5">
-          <div className="h-5 flex items-center gap-1.5">
-            <label className="text-xs font-semibold text-slate-700 dark:text-zinc-300 flex items-center gap-1.5">
-              <FileText className="h-3.5 w-3.5 text-slate-400" />
-              <span>Payment Memo / Comments</span>
-            </label>
-          </div>
-          <Input
-            value={form.comments || ""}
-            onChange={(e) => setForm((prev) => ({ ...prev, comments: e.target.value }))}
-            placeholder="e.g. August Software License, Office lease payment..."
-            className="h-9 text-xs bg-slate-50/50 dark:bg-zinc-800/50"
-          />
-        </div>
+        {/* Row 4: Account / Bill To / Customer # & Comments / Memo */}
+        <WireAccountAndMemoRow form={form} setForm={setForm} />
       </div>
 
       {/* 3. Vendor Contact & Location Card */}

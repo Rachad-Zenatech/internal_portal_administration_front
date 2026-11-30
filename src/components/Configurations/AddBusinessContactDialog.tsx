@@ -1,5 +1,6 @@
-import { useState, useMemo, type FormEvent } from "react";
+import { useState, useMemo, useEffect, type FormEvent } from "react";
 import { Plus, User, Landmark, Check, ChevronsUpDown, Loader2 } from "lucide-react";
+import { toast } from "sonner";
 
 import { Button } from "@/components/ui/button";
 import {
@@ -31,11 +32,26 @@ const emptyForm = {
   ship_address: "",
 };
 
+export interface AddBusinessContactInitialData {
+  display_name?: string;
+  full_name?: string;
+  email?: string;
+  phone_numbers?: string;
+  payment_terms?: string;
+  bill_address?: string;
+  ship_address?: string;
+}
+
 interface AddBusinessContactDialogProps {
   accountSide: "ar" | "ap";
   triggerLabel?: string;
   triggerClassName?: string;
   onSuccess?: () => void;
+  open?: boolean;
+  onOpenChange?: (open: boolean) => void;
+  hideTrigger?: boolean;
+  initialData?: AddBusinessContactInitialData | null;
+  onCreatedContact?: (created: BusinessContactReference) => void;
 }
 
 export function AddBusinessContactDialog({
@@ -43,10 +59,34 @@ export function AddBusinessContactDialog({
   triggerLabel,
   triggerClassName,
   onSuccess,
+  open: controlledOpen,
+  onOpenChange: controlledOnOpenChange,
+  hideTrigger = false,
+  initialData,
+  onCreatedContact,
 }: AddBusinessContactDialogProps) {
-  const [open, setOpen] = useState(false);
+  const [internalOpen, setInternalOpen] = useState(false);
+  const open = controlledOpen !== undefined ? controlledOpen : internalOpen;
+  const setOpen = (next: boolean) => {
+    if (controlledOnOpenChange) controlledOnOpenChange(next);
+    if (controlledOpen === undefined) setInternalOpen(next);
+  };
   const [activeTab, setActiveTab] = useState<string>("general");
   const [form, setForm] = useState(emptyForm);
+
+  useEffect(() => {
+    if (open && initialData) {
+      setForm({
+        display_name: initialData.display_name || "",
+        full_name: initialData.full_name || "",
+        email: initialData.email || "",
+        phone_numbers: initialData.phone_numbers || "",
+        payment_terms: initialData.payment_terms || "",
+        bill_address: initialData.bill_address || "",
+        ship_address: initialData.ship_address || "",
+      });
+    }
+  }, [open, initialData]);
   const [banking, setBanking] = useState<BankingDetails>({
     bank_country: "United States",
     bank_name: "",
@@ -129,7 +169,7 @@ export function AddBusinessContactDialog({
         ([k, v]) => k !== "bank_country" && typeof v === "string" && v.trim().length > 0
       ) || Boolean(banking.bank_name?.trim());
 
-      await mutation.mutateAsync({
+      const created = await mutation.mutateAsync({
         account_side: accountSide,
         contact_type: isAr ? "customer" : "vendor",
         display_name: form.display_name.trim(),
@@ -141,6 +181,20 @@ export function AddBusinessContactDialog({
         ship_address: form.ship_address.trim() || null,
         banking_details: hasBanking ? banking : null,
       });
+      if (!isAr) {
+        const qbStatus = (created?.quickbooks_sync_status || "").toUpperCase();
+        if (qbStatus === "SYNCED") {
+          toast.success(`Created "${created.display_name}" and synced to QuickBooks`);
+        } else if (qbStatus === "SYNC_FAILED") {
+          toast.warning(
+            `Created "${created.display_name}" locally, but QuickBooks sync failed (${created.quickbooks_sync_error || "retry available"}).`
+          );
+        } else {
+          toast.success(`Created "${created.display_name}"`);
+        }
+      } else {
+        toast.success(`Created "${created.display_name}"`);
+      }
       setForm(emptyForm);
       setBanking({
         bank_country: "United States",
@@ -151,11 +205,21 @@ export function AddBusinessContactDialog({
         swift_code: "",
       });
       setOpen(false);
+      onCreatedContact?.(created);
       onSuccess?.();
     } catch (err) {
       setError(err instanceof Error ? err.message : "Failed to create business contact.");
     }
   }
+
+  const triggerButton = hideTrigger ? null : (
+    <DialogTrigger asChild>
+      <Button size="sm" className={triggerClassName || "gap-1.5"}>
+        <Plus className="h-4 w-4" />
+        {triggerLabel || (isAr ? "New A/R Customer" : "New A/P Payee")}
+      </Button>
+    </DialogTrigger>
+  );
 
   return (
     <Dialog
@@ -168,12 +232,7 @@ export function AddBusinessContactDialog({
         }
       }}
     >
-      <DialogTrigger asChild>
-        <Button size="sm" className={triggerClassName || "gap-1.5"}>
-          <Plus className="h-4 w-4" />
-          {triggerLabel || (isAr ? "New A/R Customer" : "New A/P Payee")}
-        </Button>
-      </DialogTrigger>
+      {triggerButton}
       <DialogContent className="w-[96vw] max-w-[96vw] sm:max-w-[760px] max-h-[90vh] overflow-y-auto p-6 rounded-2xl">
         <form onSubmit={submit}>
           <DialogHeader>

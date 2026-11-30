@@ -3,8 +3,8 @@ import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { WireGeneralPaymentFields } from "../fields/WireGeneralPaymentFields";
 import { WireBankingFields } from "../fields/WireBankingFields";
+import { AddBusinessContactDialog } from "@/components/Configurations/AddBusinessContactDialog";
 import { PreviousPaymentPicker } from "./createWireTransfer/PreviousPaymentPicker";
-import { CreateWireMetaFields } from "./createWireTransfer/CreateWireMetaFields";
 import { PayableGlField, VendorAttachmentField } from "./createWireTransfer/PayableGlAndAttachmentFields";
 import { UrgentPayableToggle } from "./createWireTransfer/UrgentPayableToggle";
 import { useCreateWireTransfer, type WirePrefill } from "./createWireTransfer/useCreateWireTransfer";
@@ -23,9 +23,20 @@ interface Props {
 /** Creates a wire transfer or accounts payable request; captures general payment & full banking clearing fields. */
 export function CreateWireTransferDialog({ open, onOpenChange, onCreated, prefill, dialogTitle }: Props) {
   const s = useCreateWireTransfer(open, onOpenChange, onCreated, prefill);
-  const { wire, setWire, title, setTitle, requester, setRequester, department, setDepartment, glCode, setGlCode, setFile, fileInputRef, category, isRecurring, isSubmitting, isExtractingOcr } = s;
+  const { wire, setWire, glCode, setGlCode, setFile, fileInputRef, category, isRecurring, isSubmitting, isExtractingOcr, validationErrors, setValidationErrors, clearValidationError } = s;
   const isPayable = (dialogTitle || "").toLowerCase().includes("payable");
   const attachmentLabel = isPayable ? "Attach Vendor Bill / Invoice PDF" : "Attach Wire Invoice / Payment Receipt";
+  const ocrVendorMatchProps = {
+    assist: s.ocrVendorAssist,
+    onSelectMatch: s.selectOcrVendorMatch,
+    onCreateNewVendor: () => s.setCreateVendorModalOpen(true),
+    onDismiss: s.dismissOcrVendorAssist,
+  };
+  const ocrLocationMatchProps = {
+    assist: s.ocrLocationAssist,
+    onSelectMatch: s.selectOcrLocationMatch,
+    onDismiss: s.dismissOcrLocationAssist,
+  };
 
   return (
     <Dialog open={open} onOpenChange={(next) => !isSubmitting && onOpenChange(next)}>
@@ -46,10 +57,7 @@ export function CreateWireTransferDialog({ open, onOpenChange, onCreated, prefil
             <UrgentPayableToggle
               checked={s.isUrgentOverride}
               reason={s.urgentReason}
-              onChange={(checked, note) => {
-                s.setIsUrgentOverride(checked);
-                s.setUrgentReason(note);
-              }}
+              onChange={(checked, note) => { s.setIsUrgentOverride(checked); s.setUrgentReason(note); }}
               disabled={isSubmitting}
             />
           )}
@@ -63,41 +71,16 @@ export function CreateWireTransferDialog({ open, onOpenChange, onCreated, prefil
               onClear={s.clearPrevious}
             />
           )}
-
-          <CreateWireMetaFields
-            dialogTitle={dialogTitle}
-            title={title}
-            setTitle={setTitle}
-            wire={wire}
-            setWire={setWire}
-            requester={requester}
-            setRequester={setRequester}
-            department={department}
-            setDepartment={setDepartment}
-          />
-
-          <VendorAttachmentField
-            attachmentLabel={attachmentLabel}
-            fileInputRef={fileInputRef}
-            onFileChange={setFile}
-            isExtractingOcr={isExtractingOcr}
-          />
-          <WireGeneralPaymentFields form={wire} setForm={setWire} isSubmitting={isSubmitting} />
-          <WireBankingFields form={wire} setForm={setWire} />
-          <PayableGlField
-            glCode={glCode}
-            onGlCodeChange={setGlCode}
-            isSubmitting={isSubmitting}
-          />
+          <VendorAttachmentField attachmentLabel={attachmentLabel} fileInputRef={fileInputRef} file={s.file} onFileChange={setFile} isExtractingOcr={isExtractingOcr} />
+          <WireGeneralPaymentFields form={wire} setForm={setWire} validationErrors={validationErrors} onClearValidationError={clearValidationError} isSubmitting={isSubmitting} ocrVendorMatchProps={ocrVendorMatchProps} ocrLocationMatchProps={ocrLocationMatchProps} />
+          <WireBankingFields form={wire} setForm={setWire} validationErrors={validationErrors} setValidationErrors={setValidationErrors} />
+          <PayableGlField glCode={glCode} onGlCodeChange={setGlCode} isSubmitting={isSubmitting} />
         </div>
 
-        <CreateWireFooter
-          isSubmitting={isSubmitting}
-          isUrgentOverride={s.isUrgentOverride}
-          onClose={() => onOpenChange(false)}
-          onSubmit={s.submit}
-        />
+        <CreateWireFooter isSubmitting={isSubmitting} isUrgentOverride={s.isUrgentOverride} onClose={() => onOpenChange(false)} onSubmit={s.submit} />
       </DialogContent>
+
+      <AddBusinessContactDialog accountSide="ap" hideTrigger open={s.createVendorModalOpen} onOpenChange={s.setCreateVendorModalOpen} initialData={s.newVendorInitialData} onCreatedContact={s.handleVendorCreatedFromOcr} />
     </Dialog>
   );
 }

@@ -42,6 +42,17 @@ export interface BusinessContactReference {
   payment_terms?: string | null;
   is_active: boolean;
   banking_details?: BankingDetails | null;
+  source?: "APPLICATION" | "QUICKBOOKS" | string | null;
+  quickbooks_vendor_id?: string | null;
+  quickbooks_created_at?: string | null;
+  new_until?: string | null;
+  is_new?: boolean;
+  quickbooks_sync_status?: "SYNCED" | "PENDING_SYNC" | "SYNC_FAILED" | string | null;
+  quickbooks_sync_error?: string | null;
+  quickbooks_synced_at?: string | null;
+  verification_status?: "PENDING_VERIFICATION" | "VERIFIED" | string | null;
+  is_pending_verification?: boolean;
+  verified_at?: string | null;
   created_at?: string;
   updated_at?: string;
 }
@@ -107,4 +118,16 @@ export interface BusinessContactSyncResult {
   status: string;
   total_received?: number;
   error?: string;
+}
+
+export interface QuickBooksVendorSyncResult {
+  status: string;
+  realm_id?: string;
+  total_qb_vendors: number;
+  created_from_qb: number;
+  updated_from_qb: number;
+  synced: number;
+  pushed_to_qb: number;
+  push_failed: number;
+  errors?: string[];
 }

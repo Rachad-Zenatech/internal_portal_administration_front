@@ -18,11 +18,11 @@ Each symbol shows its start line (`L<n>`); read from there to the next symbol's 
 - `ConvertToRecurringDialogProps` (interface) L33
 - `ConvertToRecurringDialog` (export function) L40
 
-## src/pages/Purchasing/dialogs/CreateWireTransferDialog.tsx (139 lines) - called after a wire transfer was created (so the wire page can reload its list)
+## src/pages/Purchasing/dialogs/CreateWireTransferDialog.tsx (122 lines) - called after a wire transfer was created (so the wire page can reload its list)
 - `Props` (interface) L12
 - `CreateWireTransferDialog` (export function) L24 - Creates a wire transfer or accounts payable request; captures general payment & full banking clearing fields.
-- `FooterProps` (interface) L105
-- `CreateWireFooter` (function) L112
+- `FooterProps` (interface) L88
+- `CreateWireFooter` (function) L95
 
 ## src/pages/Purchasing/dialogs/EditCombinedRequestDialog.tsx (247 lines) - edit combined request dialog (pages  purchasing dialogs)
 - `EditCombinedRequestDialog` (export function) L20

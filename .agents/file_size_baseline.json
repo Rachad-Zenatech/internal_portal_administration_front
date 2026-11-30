@@ -62,7 +62,7 @@
       "reason": "Over the limit when the check was introduced; split it when you next work on it."
     },
     "src/pages/Configurations/PayableContacts.tsx": {
-      "max_lines": 740,
+      "max_lines": 729,
       "reason": "Over the limit when the check was introduced; split it when you next work on it."
     },
     "src/pages/Configurations/Projects.tsx": {
@@ -85,10 +85,6 @@
       "max_lines": 578,
       "reason": "Over the limit when the check was introduced; split it when you next work on it."
     },
-    "src/pages/Purchasing/dialogs/wireTransferDialog/sections/DynamicClearingCodesGrid.tsx": {
-      "max_lines": 554,
-      "reason": "Over the limit when the check was introduced; split it when you next work on it."
-    },
     "src/pages/Purchasing/fields/CreatableCombobox.tsx": {
       "max_lines": 710,
       "reason": "Over the limit when the check was introduced; split it when you next work on it."
@@ -101,12 +97,8 @@
       "max_lines": 664,
       "reason": "Over the limit when the check was introduced; split it when you next work on it."
     },
-    "src/pages/Purchasing/fields/wireBankingFields/sections/RoutingWire.tsx": {
-      "max_lines": 539,
-      "reason": "Over the limit when the check was introduced; split it when you next work on it."
-    },
     "src/pages/Purchasing/fields/WireGeneralPaymentFields.tsx": {
-      "max_lines": 638,
+      "max_lines": 622,
       "reason": "Over the limit when the check was introduced; split it when you next work on it."
     },
     "src/pages/Purchasing/PurchaseRequests.tsx": {
@@ -146,7 +138,7 @@
       "reason": "Over the limit when the check was introduced; split it when you next work on it."
     },
     "src/types/purchasing.ts": {
-      "max_lines": 815,
+      "max_lines": 715,
       "reason": "Over the limit when the check was introduced; split it when you next work on it."
     },
     "src/utils/glAccountUtils.tsx": {
@@ -568,7 +560,7 @@
       "kind": "jsx_return"
     },
     "src/pages/Configurations/PayableContacts.tsx#PayableContacts": {
-      "max_lines": 98,
+      "max_lines": 88,
       "kind": "jsx_return"
     },
     "src/pages/Configurations/ProductsServices.tsx#ProductsServices": {
@@ -807,10 +799,6 @@
       "max_lines": 259,
       "kind": "jsx_return"
     },
-    "src/pages/Purchasing/dialogs/wireTransferDialog/sections/DynamicClearingCodesGrid.tsx#DynamicClearingCodesGrid": {
-      "max_lines": 546,
-      "kind": "jsx_return"
-    },
     "src/pages/Purchasing/fields/BankAccountAutocomplete.tsx#BankAccountAutocomplete": {
       "max_lines": 162,
       "kind": "jsx_return"
@@ -875,12 +863,8 @@
       "max_lines": 290,
       "kind": "jsx_return"
     },
-    "src/pages/Purchasing/fields/wireBankingFields/sections/RoutingWire.tsx#RoutingWire": {
-      "max_lines": 531,
-      "kind": "jsx_return"
-    },
     "src/pages/Purchasing/fields/WireGeneralPaymentFields.tsx#WireGeneralPaymentFields": {
-      "max_lines": 433,
+      "max_lines": 416,
       "kind": "jsx_return"
     },
     "src/pages/Purchasing/invoices/sections/FiltersSearchToolbar.tsx#FiltersSearchToolbar": {

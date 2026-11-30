@@ -12,13 +12,15 @@ Each symbol shows its start line (`L<n>`); read from there to the next symbol's 
 - `Props` (interface) L5
 - `CreateWireMetaFields` (export function) L17
 
-## src/pages/Purchasing/dialogs/createWireTransfer/PayableGlAndAttachmentFields.tsx (85 lines) - Bill/invoice/receipt file upload with OCR indicator.
+## src/pages/Purchasing/dialogs/createWireTransfer/PayableGlAndAttachmentFields.tsx (188 lines) - payable gl and attachment fields (pages  purchasing dialogs create wire transfer)
 - `AttachmentProps` (interface) L5
-- `VendorAttachmentField` (export function) L13 - Bill/invoice/receipt file upload with OCR indicator.
-- `GlProps` (interface) L44
-- `PayableGlField` (export function) L51 - GL Account / Category selector for CreateWireTransferDialog.
-- `Props` (interface) L69
-- `PayableGlAndAttachmentFields` (export function) L72 - GL Account / Category selector and bill/receipt file upload for CreateWireTransferDialog.
+- `formatFileSize` (function) L13
+- `DropzoneBody` (function) L19
+- `VendorAttachmentField` (export function) L69 - Bill/invoice/receipt dotted drag-and-drop upload zone with OCR indicator.
+- `GlProps` (interface) L144
+- `PayableGlField` (export function) L151 - GL Account / Category selector for CreateWireTransferDialog.
+- `Props` (interface) L171
+- `PayableGlAndAttachmentFields` (export function) L174 - GL Account / Category selector and bill/receipt file upload for CreateWireTransferDialog.
 
 ## src/pages/Purchasing/dialogs/createWireTransfer/PreviousPaymentPicker.tsx (68 lines) - Rent / Note are paid again and again: pick the last payment and the bank details come with it.
 - `Props` (interface) L7
@@ -30,8 +32,33 @@ Each symbol shows its start line (`L<n>`); read from there to the next symbol's 
 - `UrgentReasonDialogProps` (interface) L88
 - `UrgentReasonDialog` (function) L95
 
-## src/pages/Purchasing/dialogs/createWireTransfer/useCreateWireTransfer.ts (296 lines) - Same day of the next month ("2026-03-31" -> "2026-04-30"), for the due date of the next rent/note payment.
-- `todayIso` (const) L15
-- `addOneMonth` (export function) L18 - Same day of the next month ("2026-03-31" -> "2026-04-30"), for the due date of the next rent/note payment.
-- `WirePrefill` (export type) L30 - Open the dialog already filled from an earlier Rent/Note payment ("Create next payment").
-- `useCreateWireTransfer` (export function) L32
+## src/pages/Purchasing/dialogs/createWireTransfer/ocrInvoiceMapper.ts (212 lines) - ocr invoice mapper (pages  purchasing dialogs create wire transfer)
+- `InvoiceOcrApiResponse` (export interface) L7
+- `buildFallbackLocationMatches` (function) L36 - Local fallback fuzzy location candidates if backend did not supply location_matches.
+- `applyVendorCandidateToWire` (export function) L63 - Merge a selected existing vendor candidate into the payable wire form without clobbering invoice-specific fields.
+- `buildOcrUpdatePlan` (export function) L89 - Map full OCR response into a WireTransferInput updater, vendor/location assist state, and summary toast parts.
+
+## src/pages/Purchasing/dialogs/createWireTransfer/useCreateWireTransfer.ts (402 lines) - use create wire transfer (pages  purchasing dialogs create wire transfer)
+- `toLocalIso` (const) L20
+- `todayIso` (const) L23
+- `tomorrowIso` (const) L25
+- `addOneMonth` (export function) L32 - Same day of the next month ("2026-03-31" -> "2026-04-30"), for the due date of the next rent/note payment.
+- `WirePrefill` (export type) L44 - Open the dialog already filled from an earlier Rent/Note payment ("Create next payment").
+- `useCreateWireTransfer` (export function) L46
+    - `navigate` (fn) L47
+    - `queryClient` (fn) L48
+    - `prefillApplied` (fn) L69
+    - `clearValidationError` (fn) L71
+    - `selectOcrVendorMatch` (fn) L75
+    - `dismissOcrVendorAssist` (fn) L82
+    - `selectOcrLocationMatch` (fn) L84
+    - `dismissOcrLocationAssist` (fn) L91
+    - `handleVendorCreatedFromOcr` (fn) L105
+    - `canUseUrgentOverride` (fn) L117
+    - `previousQuery` (fn) L129 - previous payments of Rent / Note series, used to pre-fill the next one
+    - `previousPayments` (fn) L135
+    - `applyPrevious` (fn) L180 - Use the latest payment of a series as the template: bank details and vendor come along, dates/invoice start blank.
+    - `clearPrevious` (fn) L215
+    - `handleFileChange` (fn) L222
+    - `submit` (fn) L276 - mode "draft": save as Draft.
+    - `countryLower` (fn) L281

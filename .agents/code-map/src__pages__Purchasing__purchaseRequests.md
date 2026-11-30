@@ -4,9 +4,9 @@
 
 Each symbol shows its start line (`L<n>`); read from there to the next symbol's line, not the whole file.
 
-## src/pages/Purchasing/purchaseRequests/constants.ts (63 lines) - constants (pages  purchasing purchase requests)
+## src/pages/Purchasing/purchaseRequests/constants.ts (66 lines) - constants (pages  purchasing purchase requests)
 - `EMPTY_WIRE_FORM` (export const) L3
-- `EMPTY_FORM` (export const) L45
+- `EMPTY_FORM` (export const) L48
 
 ## src/pages/Purchasing/purchaseRequests/utils.ts (5 lines) - utils (pages  purchasing purchase requests)
 - `parseExtractedPrice` (export function) L1

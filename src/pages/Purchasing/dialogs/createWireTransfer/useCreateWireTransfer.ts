@@ -10,9 +10,23 @@ import { createRequest, getPreviousWirePayments, transitionRequest, uploadAttach
 import type { PreviousWirePayment, RequestCreateInput, WireTransferInput } from "@/types/purchasing";
 import { EMPTY_FORM, EMPTY_WIRE_FORM } from "../../purchaseRequests/constants";
 import { isRecurringWireCategory } from "../../utils/purchasingMeta";
-import { computeDueDateFromTerms } from "../../utils/invoiceDateTerms";
+import { validatePopulatedClearingCodes } from "../../fields/wireBankingFields/clearingCodeValidation";
+import type { OcrVendorAssistState, OcrVendorCandidate } from "../../fields/OcrVendorMatchPanel";
+import type { OcrLocationAssistState, OcrLocationCandidate } from "../../fields/OcrLocationMatchPanel";
+import type { AddBusinessContactInitialData } from "@/components/Configurations/AddBusinessContactDialog";
+import type { BusinessContactReference } from "@/types/businessContact";
+import { applyVendorCandidateToWire, buildOcrUpdatePlan, type InvoiceOcrApiResponse } from "./ocrInvoiceMapper";
 
-const todayIso = () => new Date().toISOString().split("T")[0];
+const toLocalIso = (d: Date) =>
+  `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+
+const todayIso = () => toLocalIso(new Date());
+
+const tomorrowIso = () => {
+  const d = new Date();
+  d.setDate(d.getDate() + 1);
+  return toLocalIso(d);
+};
 
 /** Same day of the next month ("2026-03-31" -> "2026-04-30"), for the due date of the next rent/note payment. */
 export function addOneMonth(iso: string | null | undefined): string {
@@ -47,8 +61,58 @@ export function useCreateWireTransfer(open: boolean, onOpenChange: (open: boolea
   const [isExtractingOcr, setIsExtractingOcr] = useState(false);
   const [isUrgentOverride, setIsUrgentOverride] = useState(false);
   const [urgentReason, setUrgentReason] = useState("");
+  const [validationErrors, setValidationErrors] = useState<Record<string, boolean>>({});
+  const [ocrVendorAssist, setOcrVendorAssist] = useState<OcrVendorAssistState | null>(null);
+  const [ocrLocationAssist, setOcrLocationAssist] = useState<OcrLocationAssistState | null>(null);
+  const [createVendorModalOpen, setCreateVendorModalOpen] = useState(false);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
   const prefillApplied = useRef(false);
+
+  const clearValidationError = useCallback((field: string) => {
+    setValidationErrors((prev) => (prev[field] ? { ...prev, [field]: false } : prev));
+  }, []);
+
+  const selectOcrVendorMatch = useCallback((cand: OcrVendorCandidate) => {
+    setWire((prev) => applyVendorCandidateToWire(prev, cand));
+    setOcrVendorAssist(null);
+    setValidationErrors((prev) => ({ ...prev, vendor: false }));
+    toast.success(`Selected existing vendor "${cand.display_name}"`);
+  }, []);
+
+  const dismissOcrVendorAssist = useCallback(() => setOcrVendorAssist(null), []);
+
+  const selectOcrLocationMatch = useCallback((cand: OcrLocationCandidate) => {
+    setWire((prev) => ({ ...prev, pay_from: cand.name }));
+    setOcrLocationAssist(null);
+    setValidationErrors((prev) => ({ ...prev, pay_from: false }));
+    toast.success(`Selected location "${cand.name}"`);
+  }, []);
+
+  const dismissOcrLocationAssist = useCallback(() => setOcrLocationAssist(null), []);
+
+  const newVendorInitialData = useMemo<AddBusinessContactInitialData | null>(() => {
+    if (!ocrVendorAssist) return null;
+    return {
+      display_name: ocrVendorAssist.extractedVendorName || wire.vendor || "",
+      full_name: ocrVendorAssist.extractedVendorName || wire.vendor || "",
+      email: ocrVendorAssist.extractedEmail || wire.vendor_email || "",
+      phone_numbers: ocrVendorAssist.extractedPhone || "",
+      payment_terms: ocrVendorAssist.extractedTerms || wire.pay_date || "",
+      bill_address: ocrVendorAssist.extractedAddress || wire.vendor_address || "",
+    };
+  }, [ocrVendorAssist, wire.vendor, wire.vendor_email, wire.pay_date, wire.vendor_address]);
+
+  const handleVendorCreatedFromOcr = useCallback((created: BusinessContactReference) => {
+    setWire((prev) => ({
+      ...prev,
+      vendor: created.display_name || prev.vendor,
+      vendor_email: created.email || prev.vendor_email,
+      vendor_address: created.bill_address || prev.vendor_address,
+      pay_date: created.payment_terms || prev.pay_date,
+    }));
+    setOcrVendorAssist(null);
+    setValidationErrors((prev) => ({ ...prev, vendor: false }));
+  }, []);
 
   const canUseUrgentOverride = useMemo(
     () =>
@@ -82,7 +146,15 @@ export function useCreateWireTransfer(open: boolean, onOpenChange: (open: boolea
       ? resolveUserDepartment(matched, effectiveRoles)
       : resolveUserDepartment({ ...user, roles }, effectiveRoles) || (user?.department && String(user.department).toUpperCase() !== "REQUESTER" ? user.department : "") || "";
     prefillApplied.current = false;
-    setWire({ ...EMPTY_WIRE_FORM, category: prefill?.category || EMPTY_WIRE_FORM.category, entry_date: todayIso(), payment_date: todayIso() });
+    setWire({
+      ...EMPTY_WIRE_FORM,
+      category: prefill?.category || EMPTY_WIRE_FORM.category,
+      entry_date: todayIso(),
+      payment_date: todayIso(),
+      invoice_date: "",
+      customer_account_number: "",
+      routing_method: "WIRE",
+    });
     setTitle("");
     setRequester(name);
     setDepartment(dept || "");
@@ -91,6 +163,10 @@ export function useCreateWireTransfer(open: boolean, onOpenChange: (open: boolea
     setSelectedPrevious(null);
     setIsUrgentOverride(false);
     setUrgentReason("");
+    setValidationErrors({});
+    setOcrVendorAssist(null);
+    setOcrLocationAssist(null);
+    setCreateVendorModalOpen(false);
     if (fileInputRef.current) fileInputRef.current.value = "";
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open]);
@@ -103,12 +179,18 @@ export function useCreateWireTransfer(open: boolean, onOpenChange: (open: boolea
   /** Use the latest payment of a series as the template: bank details and vendor come along, dates/invoice start blank. */
   const applyPrevious = useCallback((p: PreviousWirePayment) => {
     setSelectedPrevious(p);
+    const prevMethod =
+      (p.wire?.routing_method || (p.wire?.routing_ach && !p.wire?.routing_wire ? "ACH" : "WIRE")).toUpperCase() === "ACH"
+        ? "ACH"
+        : "WIRE";
     setWire({
       ...EMPTY_WIRE_FORM,
       ...p.wire,
       category: p.category,
       entry_date: todayIso(),
-      payment_date: todayIso(),
+      payment_date: prevMethod === "ACH" ? tomorrowIso() : todayIso(),
+      invoice_date: "",
+      routing_method: prevMethod,
       due_date: addOneMonth(p.last_due_date),
       amount: p.amount ?? undefined,
       currency: p.currency || "USD",
@@ -139,7 +221,11 @@ export function useCreateWireTransfer(open: boolean, onOpenChange: (open: boolea
 
   const handleFileChange = async (nextFile: File | null) => {
     setFile(nextFile);
-    if (!nextFile) return;
+    if (!nextFile) {
+      setOcrVendorAssist(null);
+      setOcrLocationAssist(null);
+      return;
+    }
     const isOcrSupported =
       nextFile.type === "application/pdf" ||
       nextFile.type.startsWith("image/") ||
@@ -150,57 +236,30 @@ export function useCreateWireTransfer(open: boolean, onOpenChange: (open: boolea
     try {
       const formData = new FormData();
       formData.append("file", nextFile);
-      const res = await apiClient.post<{
-        invoice_date?: string | null;
-        due_date?: string | null;
-        due_date_formatted?: string | null;
-        invoice_number?: string | null;
-        balance_due?: number | null;
-        payment_amount?: number | null;
-        amount?: number | null;
-        currency?: string | null;
-      }>(
+      const res = await apiClient.post<InvoiceOcrApiResponse>(
         "/api/purchasing/extract-vendor-invoice-date",
         formData,
         {
           actionLabel: "Extracting Invoice Details (OCR)",
-          actionSubtitle: "Analyzing uploaded document for Invoice Date & Balance Due...",
+          actionSubtitle: "Analyzing vendor logo, invoice #, dates, amount & account #...",
         }
       );
-      const extractedDate = res?.invoice_date || res?.due_date || null;
-      const rawAmount = res?.balance_due ?? res?.payment_amount ?? res?.amount ?? null;
-      const extractedAmount =
-        typeof rawAmount === "number" && Number.isFinite(rawAmount) && rawAmount > 0 ? rawAmount : null;
-      if (extractedDate || extractedAmount !== null || res?.invoice_number) {
-        setWire((prev) => {
-          const computedDue = extractedDate ? computeDueDateFromTerms(extractedDate, prev.pay_date) : null;
-          return {
-            ...prev,
-            ...(extractedDate
-              ? {
-                  payment_date: extractedDate,
-                  due_date: computedDue || extractedDate || prev.due_date,
-                }
-              : {}),
-            ...(extractedAmount !== null ? { amount: extractedAmount } : {}),
-            ...(res?.currency ? { currency: res.currency } : {}),
-            invoice_number: prev.invoice_number || res?.invoice_number || prev.invoice_number,
-          };
-        });
-        const foundParts: string[] = [];
-        if (extractedDate) foundParts.push(`Invoice Date: ${res?.due_date_formatted || extractedDate}`);
-        if (extractedAmount !== null) {
-          foundParts.push(
-            `Balance Due: ${extractedAmount.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}${res?.currency ? ` ${res.currency}` : ""}`
-          );
-        }
-        if (foundParts.length > 0) {
-          toast.success(`OCR extracted ${foundParts.join(" • ")}`);
-        } else {
-          toast.success(`OCR extracted Invoice #: ${res?.invoice_number}`);
-        }
+      const plan = buildOcrUpdatePlan(res || {});
+      if (plan.hasAnyData) {
+        setWire(plan.applyToWire);
+        setOcrVendorAssist(plan.vendorAssist);
+        setOcrLocationAssist(plan.locationAssist);
+        setValidationErrors((prev) => ({
+          ...prev,
+          ...(res?.vendor_name ? { vendor: false } : {}),
+          ...(res?.balance_due || res?.payment_amount || res?.amount ? { amount: false } : {}),
+          ...(res?.exact_location_match ? { pay_from: false } : {}),
+        }));
+        toast.success(`OCR extracted ${plan.summaryParts.join(" • ")}`);
       } else {
-        toast.info("No Invoice Date or Balance Due was detected in the uploaded document. Please enter them manually.");
+        setOcrVendorAssist(null);
+        setOcrLocationAssist(null);
+        toast.info("No invoice details were detected in the uploaded document. Please enter them manually.");
       }
     } catch (err: any) {
       if (err?.name === "AbortError") {
@@ -215,26 +274,64 @@ export function useCreateWireTransfer(open: boolean, onOpenChange: (open: boolea
 
   /** mode "draft": save as Draft. mode "submit": save and submit into the workflow right away. */
   const submit = async (mode: "draft" | "submit") => {
-    const effectiveTitle = title.trim() || (wire.vendor ? `Payment for ${wire.vendor}${wire.invoice_number ? ` - Inv #${wire.invoice_number}` : ""}` : "");
-    if (!effectiveTitle || !requester.trim() || !department.trim()) {
-      toast.error("Title, requester and department are required.");
-      return;
+    const selectedMethod: "WIRE" | "ACH" =
+      (wire.routing_method || (wire.routing_ach && !wire.routing_wire ? "ACH" : "WIRE")).toUpperCase() === "ACH"
+        ? "ACH"
+        : "WIRE";
+    const countryLower = (wire.bank_country || "").trim().toLowerCase();
+    const usesUsRouting =
+      !countryLower || countryLower.includes("united states") || countryLower === "us" || countryLower === "usa";
+    const errs: Record<string, boolean> = {};
+    if (!wire.vendor?.trim()) errs.vendor = true;
+    if (!wire.amount || Number(wire.amount) <= 0) errs.amount = true;
+    if (!wire.pay_from?.trim()) errs.pay_from = true;
+    if (usesUsRouting) {
+      if (selectedMethod === "ACH" && !wire.routing_ach?.trim()) errs.routing_ach = true;
+      if (selectedMethod === "WIRE" && !wire.routing_wire?.trim()) errs.routing_wire = true;
     }
-    if (!wire.vendor?.trim() || !wire.amount || Number(wire.amount) <= 0 || !wire.pay_from?.trim()) {
-      toast.error("Please fill in all required wire transfer fields (Vendor, Amount, Pay From).");
+
+    const inactiveRoutingKey = selectedMethod === "ACH" ? "routing_wire" : "routing_ach";
+    const clearingFormatErrors = validatePopulatedClearingCodes(wire, new Set([inactiveRoutingKey]));
+    Object.keys(clearingFormatErrors).forEach((k) => {
+      errs[k] = true;
+    });
+
+    if (Object.keys(errs).length > 0) {
+      setValidationErrors(errs);
+      const formatMessages = Object.values(clearingFormatErrors);
+      if (formatMessages.length > 0 && !errs.vendor && !errs.amount && !errs.pay_from) {
+        toast.error(formatMessages[0]);
+        return;
+      }
+      const missing: string[] = [];
+      if (errs.vendor) missing.push("Vendor");
+      if (errs.amount) missing.push("Amount");
+      if (errs.pay_from) missing.push("Location");
+      if (errs.routing_wire && !clearingFormatErrors.routing_wire) missing.push("Routing (Wire)");
+      if (errs.routing_ach && !clearingFormatErrors.routing_ach) missing.push("Routing (ACH)");
+      toast.error(
+        missing.length > 0
+          ? `Please fill in all required fields: ${missing.join(", ")}.`
+          : formatMessages[0] || "Please fix invalid clearing code fields."
+      );
       return;
     }
     if (isUrgentOverride && !urgentReason.trim()) {
       toast.error("Please provide a reason note for Urgent Account Payable.");
       return;
     }
+    const effectiveTitle =
+      title.trim() || `Payment for ${wire.vendor!.trim()}${wire.invoice_number ? ` - Inv #${wire.invoice_number}` : ""}`;
+    const effectiveRequester = requester.trim() || user?.full_name || user?.email || "AP User";
+    const effectiveDepartment = department.trim() || "Accounts Payable";
+
     setIsSubmitting(true);
     try {
       const payload: RequestCreateInput = {
         ...EMPTY_FORM,
         title: effectiveTitle,
-        requester: requester.trim(),
-        department: department.trim(),
+        requester: effectiveRequester,
+        department: effectiveDepartment,
         request_type: "ACCOUNTS_PAYABLE",
         item_mode: "SINGLE",
         amount: Number(wire.amount) || 0,
@@ -242,7 +339,12 @@ export function useCreateWireTransfer(open: boolean, onOpenChange: (open: boolea
         priority: isUrgentOverride ? "URGENT" : EMPTY_FORM.priority,
         gl_code: glCode.trim() || undefined,
         due_date: wire.due_date || undefined,
-        wire_transfer: { ...wire, amount: Number(wire.amount) || 0, vendor: wire.vendor || effectiveTitle },
+        wire_transfer: {
+          ...wire,
+          routing_method: selectedMethod,
+          amount: Number(wire.amount) || 0,
+          vendor: wire.vendor || effectiveTitle,
+        },
         quote_data: isUrgentOverride
           ? { is_urgent_override: true, urgent_override_reason: urgentReason.trim() }
           : undefined,
@@ -291,5 +393,9 @@ export function useCreateWireTransfer(open: boolean, onOpenChange: (open: boolea
     category, isRecurring, previousPayments, isLoadingPrevious: previousQuery.isLoading, selectedPrevious,
     applyPrevious, clearPrevious, isSubmitting, isExtractingOcr, submit,
     canUseUrgentOverride, isUrgentOverride, setIsUrgentOverride, urgentReason, setUrgentReason,
+    validationErrors, setValidationErrors, clearValidationError,
+    ocrVendorAssist, selectOcrVendorMatch, dismissOcrVendorAssist,
+    ocrLocationAssist, selectOcrLocationMatch, dismissOcrLocationAssist,
+    createVendorModalOpen, setCreateVendorModalOpen, newVendorInitialData, handleVendorCreatedFromOcr,
   };
 }

@@ -6,7 +6,6 @@ import {
   ReceiptText,
   Search,
   Users,
-  RefreshCw,
   Building2,
   Trash2,
   Landmark,
@@ -27,6 +26,13 @@ import type { ColumnDef, RowSelectionState } from "@tanstack/react-table";
 import { AddBusinessContactDialog } from "@/components/Configurations/AddBusinessContactDialog";
 import { DeleteBusinessContactDialog } from "@/components/Configurations/DeleteBusinessContactDialog";
 import { EditBusinessContactDialog } from "@/components/Configurations/EditBusinessContactDialog";
+import { PayableContactsHeaderActions } from "@/components/Configurations/PayableContactsHeaderActions";
+import { VendorStatusBadges } from "@/components/Configurations/VendorStatusBadges";
+import {
+  VendorFilterBar,
+  filterApContactsByStatus,
+  type VendorStatusFilter,
+} from "@/components/Configurations/VendorFilterBar";
 import { DataTablePagination } from "@/components/ui/data-table-pagination";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -61,7 +67,6 @@ import {
 } from "@/components/ui/alert-dialog";
 import {
   useBusinessContacts,
-  useSyncBusinessContacts,
   useBatchDeleteBusinessContacts,
 } from "@/hooks/useBusinessContact";
 import type { BusinessContactReference, BankingDetails } from "@/types/businessContact";
@@ -408,6 +413,7 @@ function ContactSection({
           <div>
             <div className="font-medium text-foreground">{row.original.display_name}</div>
             <div className="text-xs text-muted-foreground">{row.original.contact_type}</div>
+            <VendorStatusBadges contact={row.original} />
           </div>
         ),
       },
@@ -623,21 +629,14 @@ function ContactSection({
 
 export default function PayableContacts() {
   const [search, setSearch] = useState("");
+  const [apFilter, setApFilter] = useState<VendorStatusFilter>("all");
   const arQuery = useBusinessContacts(search, "ar");
   const apQuery = useBusinessContacts(search, "ap");
-  const syncMutation = useSyncBusinessContacts();
 
   const arContacts = arQuery.data?.items || [];
   const apContacts = apQuery.data?.items || [];
+  const filteredApContacts = useMemo(() => filterApContactsByStatus(apContacts, apFilter), [apContacts, apFilter]);
   const activeCount = arQuery.data?.active_count ?? apQuery.data?.active_count ?? 0;
-
-  const handleSync = async () => {
-    try {
-      await syncMutation.mutateAsync();
-    } catch (e) {
-      console.error("Failed to sync contacts:", e);
-    }
-  };
 
   return (
     <div className="flex h-full min-h-0 flex-col space-y-6 pb-8">
@@ -645,21 +644,10 @@ export default function PayableContacts() {
         <div>
           <h1 className="text-3xl font-bold tracking-tight text-foreground">Business Contacts</h1>
           <p className="mt-1 text-sm text-muted-foreground">
-            AR customer and AP payee references synced with Finance Portal and QuickBooks GL accounts.
+            AR customer and AP payee references synced two-way with QuickBooks Online and Finance Portal.
           </p>
         </div>
-        <div className="flex items-center gap-2">
-          <Button
-            variant="outline"
-            size="sm"
-            onClick={handleSync}
-            disabled={syncMutation.isPending}
-            className="gap-2"
-          >
-            <RefreshCw className={`h-4 w-4 ${syncMutation.isPending ? "animate-spin" : ""}`} />
-            {syncMutation.isPending ? "Syncing from Finance..." : "Sync from Finance"}
-          </Button>
-        </div>
+        <PayableContactsHeaderActions />
       </div>
 
       <div className="grid gap-4 md:grid-cols-3">
@@ -710,14 +698,15 @@ export default function PayableContacts() {
           </div>
         </div>
 
-        <TabsContent value="ap" className="mt-4">
+        <TabsContent value="ap" className="mt-4 space-y-3">
+          <VendorFilterBar contacts={apContacts} value={apFilter} onChange={setApFilter} />
           <ContactSection
             title="Accounts Payable"
-            description="Payee contacts mapped to 2000 Accounts Payable"
+            description="Payee contacts mapped to 2000 Accounts Payable · Two-way synced with QuickBooks Vendors"
             badge="AP payees"
             contactLabel="Payee"
-            contacts={apContacts}
-            total={apQuery.data?.total ?? 0}
+            contacts={filteredApContacts}
+            total={filteredApContacts.length}
             isPending={apQuery.isPending}
             action={<AddBusinessContactDialog accountSide="ap" />}
           />

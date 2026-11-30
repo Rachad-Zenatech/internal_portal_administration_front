@@ -39,11 +39,14 @@ For function and route definitions with their line numbers, grep `.agents/code-m
 - src/components/AppShell/notificationDropdown/utils.ts (318 lines) - Format notification text to remove underscores and capitalize status words
 - src/components/ChartOfAccounts/AddAccountDialog.tsx (146 lines) - add account dialog (components  chart of accounts)
 - src/components/ChartOfAccounts/COATable.tsx (522 lines) - c o a table (components  chart of accounts)
-- src/components/Configurations/AddBusinessContactDialog.tsx (345 lines) - add business contact dialog (components  configurations)
+- src/components/Configurations/AddBusinessContactDialog.tsx (404 lines) - add business contact dialog (components  configurations)
 - src/components/Configurations/BusinessContactPaymentTermsField.tsx (33 lines) - business contact payment terms field (components  configurations)
 - src/components/Configurations/DeleteBusinessContactDialog.tsx (54 lines) - delete business contact dialog (components  configurations)
 - src/components/Configurations/EditBusinessContactDialog.tsx (213 lines) - edit business contact dialog (components  configurations)
+- src/components/Configurations/PayableContactsHeaderActions.tsx (62 lines) - payable contacts header actions (components  configurations)
 - src/components/Configurations/PayeeBankingEditor.tsx (666 lines) - payee banking editor (components  configurations)
+- src/components/Configurations/VendorFilterBar.tsx (69 lines) - vendor filter bar (components  configurations)
+- src/components/Configurations/VendorStatusBadges.tsx (138 lines) - vendor status badges (components  configurations)
 - src/components/Dashboard/AccountTypeDonut.tsx (132 lines) - account type donut (components  dashboard)
 - src/components/Dashboard/BankBalancesChart.tsx (159 lines) - bank balances chart (components  dashboard)
 - src/components/Dashboard/FinancialPosition.tsx (121 lines) - financial position (components  dashboard)
@@ -108,7 +111,7 @@ For function and route definitions with their line numbers, grep `.agents/code-m
 - src/components/ui/tooltip.tsx (56 lines) - tooltip (components ui)
 - src/hooks/useARStatusCounts.ts (23 lines) - Per-status A/R totals for the sidebar.
 - src/hooks/useAiOverview.ts (78 lines) - use ai overview (hooks)
-- src/hooks/useBusinessContact.ts (96 lines) - use business contact (hooks)
+- src/hooks/useBusinessContact.ts (129 lines) - use business contact (hooks)
 - src/hooks/useChartOfAccount.ts (71 lines) - use chart of account (hooks)
 - src/hooks/useDashboard.ts (84 lines) - use dashboard (hooks)
 - src/hooks/useEntities.ts (67 lines) - use entities (hooks)
@@ -285,7 +288,7 @@ For function and route definitions with their line numbers, grep `.agents/code-m
 - src/pages/Configurations/Entities.tsx (84 lines) - entities (pages  configurations)
 - src/pages/Configurations/Locations.tsx (621 lines) - locations (pages  configurations)
 - src/pages/Configurations/OAuthConfiguration.tsx (242 lines) - o auth configuration (pages  configurations)
-- src/pages/Configurations/PayableContacts.tsx (741 lines) - payable contacts (pages  configurations)
+- src/pages/Configurations/PayableContacts.tsx (730 lines) - payable contacts (pages  configurations)
 - src/pages/Configurations/ProductsServices.tsx (396 lines) - products services (pages  configurations)
 - src/pages/Configurations/Projects.tsx (632 lines) - projects (pages  configurations)
 - src/pages/Configurations/RoleApiPermissions.tsx (411 lines) - We order actions so they appear logically: CREATE, READ (VIEW), UPDATE, DELETE
@@ -404,7 +407,7 @@ For function and route definitions with their line numbers, grep `.agents/code-m
 - src/pages/Purchasing/components/masterTransactionsTable/types.ts (40 lines) - types (pages  purchasing components master transactions table)
 - src/pages/Purchasing/dialogs/ChangeLevel1ApproverModal.tsx (471 lines) - change level1 approver modal (pages  purchasing dialogs)
 - src/pages/Purchasing/dialogs/ConvertToRecurringDialog.tsx (383 lines) - convert to recurring dialog (pages  purchasing dialogs)
-- src/pages/Purchasing/dialogs/CreateWireTransferDialog.tsx (139 lines) - called after a wire transfer was created (so the wire page can reload its list)
+- src/pages/Purchasing/dialogs/CreateWireTransferDialog.tsx (122 lines) - called after a wire transfer was created (so the wire page can reload its list)
 - src/pages/Purchasing/dialogs/EditCombinedRequestDialog.tsx (247 lines) - edit combined request dialog (pages  purchasing dialogs)
 - src/pages/Purchasing/dialogs/EditRequestDialog.tsx (231 lines) - edit request dialog (pages  purchasing dialogs)
 - src/pages/Purchasing/dialogs/FilePreviewModal.tsx (246 lines) - file preview modal (pages  purchasing dialogs)
@@ -415,10 +418,11 @@ For function and route definitions with their line numbers, grep `.agents/code-m
 - src/pages/Purchasing/dialogs/WireTransferDialog.tsx (269 lines) - wire transfer dialog (pages  purchasing dialogs)
 - src/pages/Purchasing/dialogs/createWireTransfer/AttachWireReceiptCard.tsx (28 lines) - attach wire receipt card (pages  purchasing dialogs create wire transfer)
 - src/pages/Purchasing/dialogs/createWireTransfer/CreateWireMetaFields.tsx (86 lines) - create wire meta fields (pages  purchasing dialogs create wire transfer)
-- src/pages/Purchasing/dialogs/createWireTransfer/PayableGlAndAttachmentFields.tsx (85 lines) - Bill/invoice/receipt file upload with OCR indicator.
+- src/pages/Purchasing/dialogs/createWireTransfer/PayableGlAndAttachmentFields.tsx (188 lines) - payable gl and attachment fields (pages  purchasing dialogs create wire transfer)
 - src/pages/Purchasing/dialogs/createWireTransfer/PreviousPaymentPicker.tsx (68 lines) - Rent / Note are paid again and again: pick the last payment and the bank details come with it.
 - src/pages/Purchasing/dialogs/createWireTransfer/UrgentPayableToggle.tsx (157 lines) - Treasury-only toggle at the top of Create Payable to override approval straight to Waiting Payment.
-- src/pages/Purchasing/dialogs/createWireTransfer/useCreateWireTransfer.ts (296 lines) - Same day of the next month ("2026-03-31" -> "2026-04-30"), for the due date of the next rent/note payment.
+- src/pages/Purchasing/dialogs/createWireTransfer/ocrInvoiceMapper.ts (212 lines) - ocr invoice mapper (pages  purchasing dialogs create wire transfer)
+- src/pages/Purchasing/dialogs/createWireTransfer/useCreateWireTransfer.ts (402 lines) - use create wire transfer (pages  purchasing dialogs create wire transfer)
 - src/pages/Purchasing/dialogs/editCombinedRequest/hooks/useEditCombinedRequest.ts (13 lines) - use edit combined request (pages  purchasing dialogs edit combined request hooks)
 - src/pages/Purchasing/dialogs/editCombinedRequest/hooks/useEditCombinedRequestActions.ts (455 lines) - use edit combined request actions (pages  purchasing dialogs edit combined request hooks)
 - src/pages/Purchasing/dialogs/editCombinedRequest/hooks/useEditCombinedRequestActions2.ts (522 lines) - Multi-parts calculations
@@ -458,7 +462,7 @@ For function and route definitions with their line numbers, grep `.agents/code-m
 - src/pages/Purchasing/dialogs/wireTransferDialog/hooks/useWireTransferDialog.ts (11 lines) - use wire transfer dialog (pages  purchasing dialogs wire transfer dialog hooks)
 - src/pages/Purchasing/dialogs/wireTransferDialog/hooks/useWireTransferDialogActions.ts (409 lines) - Normalize visible tabs: combine banking and international into "banking
 - src/pages/Purchasing/dialogs/wireTransferDialog/sections/Card1BeneficiaryBank.tsx (270 lines) - card1 beneficiary bank (pages  purchasing dialogs wire transfer dialog sections)
-- src/pages/Purchasing/dialogs/wireTransferDialog/sections/DynamicClearingCodesGrid.tsx (555 lines) - dynamic clearing codes grid (pages  purchasing dialogs wire transfer dialog sections)
+- src/pages/Purchasing/dialogs/wireTransferDialog/sections/DynamicClearingCodesGrid.tsx (32 lines) - dynamic clearing codes grid (pages  purchasing dialogs wire transfer dialog sections)
 - src/pages/Purchasing/dialogs/wireTransferDialog/types.ts (26 lines) - types (pages  purchasing dialogs wire transfer dialog)
 - src/pages/Purchasing/dialogs/wireTransferDialog/utils.ts (61 lines) - Fallback defaults mapped against AccountsPayableLog and schwifty requirements
 - src/pages/Purchasing/fields/BankAccountAutocomplete.tsx (325 lines) - bank account autocomplete (pages  purchasing fields)
@@ -469,7 +473,9 @@ For function and route definitions with their line numbers, grep `.agents/code-m
 - src/pages/Purchasing/fields/CurrencyAutocomplete.tsx (321 lines) - currency autocomplete (pages  purchasing fields)
 - src/pages/Purchasing/fields/DepartmentAutocomplete.tsx (416 lines) - department autocomplete (pages  purchasing fields)
 - src/pages/Purchasing/fields/GLCodeAutocomplete.tsx (375 lines) - g l code autocomplete (pages  purchasing fields)
-- src/pages/Purchasing/fields/LocationAutocomplete.tsx (352 lines) - location autocomplete (pages  purchasing fields)
+- src/pages/Purchasing/fields/LocationAutocomplete.tsx (358 lines) - location autocomplete (pages  purchasing fields)
+- src/pages/Purchasing/fields/OcrLocationMatchPanel.tsx (81 lines) - Dropdown panel shown under the Location field when OCR Bill-To location is not an exact match.
+- src/pages/Purchasing/fields/OcrVendorMatchPanel.tsx (155 lines) - ocr vendor match panel (pages  purchasing fields)
 - src/pages/Purchasing/fields/PaymentMethodSelect.tsx (357 lines) - payment method select (pages  purchasing fields)
 - src/pages/Purchasing/fields/PrioritySelector.tsx (180 lines) - priority selector (pages  purchasing fields)
 - src/pages/Purchasing/fields/ProjectAutocomplete.tsx (271 lines) - project autocomplete (pages  purchasing fields)
@@ -479,14 +485,17 @@ For function and route definitions with their line numbers, grep `.agents/code-m
 - src/pages/Purchasing/fields/TimezoneAutocomplete.tsx (274 lines) - timezone autocomplete (pages  purchasing fields)
 - src/pages/Purchasing/fields/VendorAutocomplete.tsx (87 lines) - vendor autocomplete (pages  purchasing fields)
 - src/pages/Purchasing/fields/WireBankingFields.tsx (104 lines) - wire banking fields (pages  purchasing fields)
-- src/pages/Purchasing/fields/WireDateTermsAndContact.tsx (164 lines) - Invoice Date, Due Date, and Terms row with automatic due-date calculation from vendor terms.
-- src/pages/Purchasing/fields/WireGeneralPaymentFields.tsx (639 lines) - wire general payment fields (pages  purchasing fields)
+- src/pages/Purchasing/fields/WireDateTermsAndContact.tsx (258 lines) - Location selector bound to form.pay_from inside Payment & Settlement Details.
+- src/pages/Purchasing/fields/WireGeneralPaymentFields.tsx (612 lines) - wire general payment fields (pages  purchasing fields)
 - src/pages/Purchasing/fields/locationRegionConstants.ts (83 lines) - Separation of Region (Geographic Divisions / States / Cities / Countries) and Location (Legal Entities / Operating Locations / Branches).
+- src/pages/Purchasing/fields/wireBankingFields/clearingCodeValidation.ts (383 lines) - clearing code validation (pages  purchasing fields wire banking fields)
 - src/pages/Purchasing/fields/wireBankingFields/constants.ts (28 lines) - constants (pages  purchasing fields wire banking fields)
 - src/pages/Purchasing/fields/wireBankingFields/hooks/useWireBankingFields.ts (11 lines) - use wire banking fields (pages  purchasing fields wire banking fields hooks)
 - src/pages/Purchasing/fields/wireBankingFields/hooks/useWireBankingFieldsActions.ts (110 lines) - use wire banking fields actions (pages  purchasing fields wire banking fields hooks)
 - src/pages/Purchasing/fields/wireBankingFields/sections/Card1BeneficiaryBank.tsx (301 lines) - card1 beneficiary bank (pages  purchasing fields wire banking fields sections)
-- src/pages/Purchasing/fields/wireBankingFields/sections/RoutingWire.tsx (540 lines) - routing wire (pages  purchasing fields wire banking fields sections)
+- src/pages/Purchasing/fields/wireBankingFields/sections/ClearingCodeField.tsx (113 lines) - clearing code field (pages  purchasing fields wire banking fields sections)
+- src/pages/Purchasing/fields/wireBankingFields/sections/RoutingMethodRadioField.tsx (185 lines) - routing method radio field (pages  purchasing fields wire banking fields sections)
+- src/pages/Purchasing/fields/wireBankingFields/sections/RoutingWire.tsx (32 lines) - routing wire (pages  purchasing fields wire banking fields sections)
 - src/pages/Purchasing/fields/wireBankingFields/types.ts (18 lines) - types (pages  purchasing fields wire banking fields)
 - src/pages/Purchasing/fields/wireBankingFields/utils.ts (58 lines) - utils (pages  purchasing fields wire banking fields)
 - src/pages/Purchasing/invoices/hooks/useInvoices.ts (9 lines) - use invoices (pages  purchasing invoices hooks)
@@ -526,7 +535,7 @@ For function and route definitions with their line numbers, grep `.agents/code-m
 - src/pages/Purchasing/purchaseRequestDetail/sections/TabsApprovalsAttachmentsHistory.tsx (335 lines) - tabs approvals attachments history (pages  purchasing purchase request detail sections)
 - src/pages/Purchasing/purchaseRequestDetail/sections/WireTransferDetailsCard.tsx (242 lines) - wire transfer details card (pages  purchasing purchase request detail sections)
 - src/pages/Purchasing/purchaseRequests/components/RequesterAutocomplete.tsx (116 lines) - requester autocomplete (pages  purchasing purchase requests components)
-- src/pages/Purchasing/purchaseRequests/constants.ts (63 lines) - constants (pages  purchasing purchase requests)
+- src/pages/Purchasing/purchaseRequests/constants.ts (66 lines) - constants (pages  purchasing purchase requests)
 - src/pages/Purchasing/purchaseRequests/hooks/usePurchaseRequestsActions.ts (274 lines) - use purchase requests actions (pages  purchasing purchase requests hooks)
 - src/pages/Purchasing/purchaseRequests/hooks/usePurchaseRequestsActions2.ts (280 lines) - Handle Quote PDF upload & extraction
 - src/pages/Purchasing/purchaseRequests/hooks/usePurchaseRequestsActions3.ts (182 lines) - use purchase requests actions3 (pages  purchasing purchase requests hooks)
@@ -646,7 +655,7 @@ For function and route definitions with their line numbers, grep `.agents/code-m
 - src/services/entityService.ts (79 lines) - entity service (services)
 - src/services/errorReporting.ts (75 lines) - error reporting (services)
 - src/services/experimentalWorkflowService.ts (90 lines) - Live directory a combobox field pulls its options from (same sources as the real request forms).
-- src/services/financeService.ts (100 lines) - finance service (services)
+- src/services/financeService.ts (118 lines) - finance service (services)
 - src/services/helper.ts (103 lines) - Machine-readable code when the backend sends detail as {code, message}, e.g.
 - src/services/masterTablesService.ts (180 lines) - master tables service (services)
 - src/services/oauthService.ts (407 lines) - oauth service (services)
@@ -659,13 +668,14 @@ For function and route definitions with their line numbers, grep `.agents/code-m
 - src/types/ar.ts (204 lines) - ar (types)
 - src/types/bankAccount.ts (11 lines) - bank account (types)
 - src/types/bankFeedRule.ts (39 lines) - bank feed rule (types)
-- src/types/businessContact.ts (111 lines) - business contact (types)
+- src/types/businessContact.ts (134 lines) - business contact (types)
 - src/types/chartOfAccount.ts (25 lines) - chart of account (types)
 - src/types/classification.ts (149 lines) - classification (types)
 - src/types/dashboard.ts (45 lines) - dashboard (types)
 - src/types/entity.ts (59 lines) - entity (types)
 - src/types/productAi.ts (33 lines) - Product details extracted from a vendor URL, and the AI chart-of-accounts suggestions saved on a request.
-- src/types/purchasing.ts (816 lines) - purchasing (types)
+- src/types/purchasing.ts (716 lines) - purchasing (types)
+- src/types/purchasingWire.ts (112 lines) - purchasing wire (types)
 - src/types/search.ts (8 lines) - search (types)
 - src/types/uploadArchive.ts (26 lines) - upload archive (types)
 - src/utils/compressAttachment.ts (78 lines) - Safely compresses image attachments before upload.

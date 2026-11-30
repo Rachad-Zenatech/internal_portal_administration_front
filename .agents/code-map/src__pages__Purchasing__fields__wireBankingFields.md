@@ -4,6 +4,17 @@
 
 Each symbol shows its start line (`L<n>`); read from there to the next symbol's line, not the whole file.
 
+## src/pages/Purchasing/fields/wireBankingFields/clearingCodeValidation.ts (383 lines) - clearing code validation (pages  purchasing fields wire banking fields)
+- `ClearingCharMode` (export type) L3
+- `ClearingCodeRule` (export interface) L5
+- `ClearingCodeValidationResult` (export interface) L20
+- `CLEARING_CODE_RULES` (export const) L26
+- `EXTRA_CLEARING_FIELD_ORDER` (export const) L176
+- `passesAbaChecksum` (function) L191
+- `sanitizeClearingCodeInput` (export function) L199 - Sanitize user input according to the clearing code's character rule and return a rejection notice if characters were stripped.
+- `validateClearingCode` (export function) L252 - Validate a clearing code value for character type, length, and format rules.
+- `validatePopulatedClearingCodes` (export function) L366 - Validate all populated clearing code fields on a wire form; returns `{ [fieldId]: errorMessage }` for blocking errors.
+
 ## src/pages/Purchasing/fields/wireBankingFields/constants.ts (28 lines) - constants (pages  purchasing fields wire banking fields)
 - `BANK_DETAILS_CATALOG` (export const) L3
 - `CLEARING_CODES_CATALOG` (export const) L12

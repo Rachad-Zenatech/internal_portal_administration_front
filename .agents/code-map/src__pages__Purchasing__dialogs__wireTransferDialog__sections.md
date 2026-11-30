@@ -7,5 +7,5 @@ Each symbol shows its start line (`L<n>`); read from there to the next symbol's 
 ## src/pages/Purchasing/dialogs/wireTransferDialog/sections/Card1BeneficiaryBank.tsx (270 lines) - card1 beneficiary bank (pages  purchasing dialogs wire transfer dialog sections)
 - `Card1BeneficiaryBank` (export function) L8
 
-## src/pages/Purchasing/dialogs/wireTransferDialog/sections/DynamicClearingCodesGrid.tsx (555 lines) - dynamic clearing codes grid (pages  purchasing dialogs wire transfer dialog sections)
+## src/pages/Purchasing/dialogs/wireTransferDialog/sections/DynamicClearingCodesGrid.tsx (32 lines) - dynamic clearing codes grid (pages  purchasing dialogs wire transfer dialog sections)
 - `DynamicClearingCodesGrid` (export function) L6

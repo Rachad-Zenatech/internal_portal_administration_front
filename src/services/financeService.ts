@@ -7,6 +7,7 @@ import type {
   BusinessContactDeleteResult,
   BusinessContactBatchDeleteResult,
   BusinessContactSyncResult,
+  QuickBooksVendorSyncResult,
 } from "../types/businessContact";
 
 export const financeService = {
@@ -95,5 +96,22 @@ export const financeService = {
 
   async syncPayableContacts(): Promise<BusinessContactSyncResult> {
     return apiClient.post<BusinessContactSyncResult>("/api/integrations/finance/sync-payable-contacts", {});
+  },
+
+  async syncPayableContactsWithQuickBooks(): Promise<QuickBooksVendorSyncResult> {
+    return apiClient.post<QuickBooksVendorSyncResult>("/api/integrations/finance/payable-contacts/sync-quickbooks", {});
+  },
+
+  async retryQuickBooksVendorSync(id: number): Promise<BusinessContactReference> {
+    return apiClient.post<BusinessContactReference>(`/api/integrations/finance/payable-contacts/${id}/sync-quickbooks`, {});
+  },
+
+  async verifyPayableContact(
+    id: number,
+    verificationStatus: "VERIFIED" | "PENDING_VERIFICATION" = "VERIFIED"
+  ): Promise<BusinessContactReference> {
+    return apiClient.post<BusinessContactReference>(`/api/integrations/finance/payable-contacts/${id}/verify`, {
+      verification_status: verificationStatus,
+    });
   },
 };

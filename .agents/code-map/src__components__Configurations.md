@@ -4,9 +4,17 @@
 
 Each symbol shows its start line (`L<n>`); read from there to the next symbol's line, not the whole file.
 
-## src/components/Configurations/AddBusinessContactDialog.tsx (345 lines) - add business contact dialog (components  configurations)
-- `AddBusinessContactDialogProps` (interface) L34
-- `AddBusinessContactDialog` (export function) L41
+## src/components/Configurations/AddBusinessContactDialog.tsx (404 lines) - add business contact dialog (components  configurations)
+- `AddBusinessContactInitialData` (export interface) L35
+- `AddBusinessContactDialogProps` (interface) L45
+- `AddBusinessContactDialog` (export function) L57
+    - `setOpen` (fn) L70
+    - `mutation` (fn) L100
+    - `autocompleteOptions` (fn) L111 - Combined options: existing contacts + known vendors
+    - `filteredVendorOptions` (fn) L128
+    - `q` (fn) L129
+    - `selectExistingContact` (fn) L140
+    - `submit` (fn) L164
 
 ## src/components/Configurations/BusinessContactPaymentTermsField.tsx (33 lines) - business contact payment terms field (components  configurations)
 - `Props` (interface) L4
@@ -17,6 +25,9 @@ Each symbol shows its start line (`L<n>`); read from there to the next symbol's 
 
 ## src/components/Configurations/EditBusinessContactDialog.tsx (213 lines) - edit business contact dialog (components  configurations)
 - `EditBusinessContactDialog` (export function) L22
+
+## src/components/Configurations/PayableContactsHeaderActions.tsx (62 lines) - payable contacts header actions (components  configurations)
+- `PayableContactsHeaderActions` (export function) L6
 
 ## src/components/Configurations/PayeeBankingEditor.tsx (666 lines) - payee banking editor (components  configurations)
 - `PayeeBankingEditorProps` (export interface) L16
@@ -32,3 +43,12 @@ Each symbol shows its start line (`L<n>`); read from there to the next symbol's 
     - `removeClearingField` (fn) L182
     - `availableBankFields` (fn) L189
     - `availableClearingFields` (fn) L193
+
+## src/components/Configurations/VendorFilterBar.tsx (69 lines) - vendor filter bar (components  configurations)
+- `VendorStatusFilter` (export type) L3
+- `filterApContactsByStatus` (export function) L5
+- `VendorFilterBar` (export function) L24
+
+## src/components/Configurations/VendorStatusBadges.tsx (138 lines) - vendor status badges (components  configurations)
+- `formatShortDate` (function) L7
+- `VendorStatusBadges` (export function) L14

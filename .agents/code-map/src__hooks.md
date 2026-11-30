@@ -12,7 +12,7 @@ Each symbol shows its start line (`L<n>`); read from there to the next symbol's 
 - `normalizeAiOverview` (function) L23
 - `useAiOverview` (export function) L65
 
-## src/hooks/useBusinessContact.ts (96 lines) - use business contact (hooks)
+## src/hooks/useBusinessContact.ts (129 lines) - use business contact (hooks)
 - `BUSINESS_CONTACTS_QUERY_KEY` (export const) L8
 - `useBusinessContacts` (export function) L10
 - `useCreateBusinessContact` (export function) L40
@@ -20,6 +20,9 @@ Each symbol shows its start line (`L<n>`); read from there to the next symbol's 
 - `useDeleteBusinessContact` (export function) L64
 - `useBatchDeleteBusinessContacts` (export function) L75
 - `useSyncBusinessContacts` (export function) L86
+- `useSyncQuickBooksVendors` (export function) L97
+- `useRetryQuickBooksVendorSync` (export function) L108
+- `useVerifyBusinessContact` (export function) L119
 
 ## src/hooks/useChartOfAccount.ts (71 lines) - use chart of account (hooks)
 - `useChartOfAccounts` (export const) L5
